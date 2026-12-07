@@ -1,0 +1,93 @@
+@import './styles/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: var(--sv-bg-void);
+    color: var(--sv-text-primary);
+    font-family: var(--sv-font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--sv-bg-void);
+    color: var(--sv-text-primary);
+    overflow-x: hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--sv-bg-void);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(22, 139, 255, 0.35);
+    border-radius: 2px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 217, 255, 0.6);
+  }
+}
+
+@layer utilities {
+  .clip-hud {
+    clip-path: var(--sv-chamfer-clip);
+  }
+
+  .clip-hex {
+    clip-path: var(--sv-hex-clip);
+  }
+
+  /* Subtle Ben-Day comic halftone overlay */
+  .comic-halftone {
+    background-image: radial-gradient(rgba(255, 204, 0, 0.14) 1.1px, transparent 1.1px);
+    background-size: 9px 9px;
+  }
+
+  .comic-halftone-red {
+    background-image: radial-gradient(rgba(255, 0, 60, 0.16) 1.15px, transparent 1.15px);
+    background-size: 10px 10px;
+  }
+
+  .comic-halftone-cyan {
+    background-image: radial-gradient(rgba(0, 217, 255, 0.12) 1px, transparent 1px);
+    background-size: 10px 10px;
+  }
+
+  /* Restrained 1px chromatic aberration — crisp, never dizzying */
+  .chromatic-text {
+    text-shadow:
+      -1px 0 0 rgba(255, 0, 60, 0.55),
+      1px 0 0 rgba(0, 217, 255, 0.55);
+  }
+
+  .chromatic-text-strong {
+    text-shadow:
+      -1.5px 0 0 rgba(255, 0, 60, 0.72),
+      1.5px 0 0 rgba(0, 217, 255, 0.72);
+  }
+
+  .comic-outline {
+    -webkit-text-stroke: 1px rgba(5, 8, 16, 0.9);
+    paint-order: stroke fill;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

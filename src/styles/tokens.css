@@ -1,0 +1,38 @@
+:root {
+  /* Core Spider-Verse HUD Palette */
+  --sv-bg-void: #050810;
+  --sv-bg-hud: #03121E;
+  --sv-spider-red: #FF003C;
+  --sv-electric-blue: #168BFF;
+  --sv-holo-cyan: #00D9FF;
+  --sv-comic-yellow: #FFCC00;
+  --sv-text-primary: #F5F7FA;
+  --sv-text-secondary: #94A3B8;
+
+  /* Derived Surface & Border Tokens */
+  --sv-surface-glass: rgba(3, 18, 30, 0.72);
+  --sv-surface-elevated: rgba(5, 22, 37, 0.86);
+  --sv-border-subtle: rgba(0, 217, 255, 0.18);
+  --sv-border-strong: rgba(0, 217, 255, 0.42);
+  --sv-border-red: rgba(255, 0, 60, 0.45);
+  --sv-border-blue: rgba(22, 139, 255, 0.4);
+  --sv-border-yellow: rgba(255, 204, 0, 0.55);
+
+  /* Typography */
+  --sv-font-comic: 'Bangers', 'Anton', sans-serif;
+  --sv-font-display: 'Anton', 'Bangers', sans-serif;
+  --sv-font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --sv-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Geometry */
+  --sv-hud-chamfer: 14px;
+  --sv-hex-clip: polygon(12% 0%, 88% 0%, 100% 50%, 88% 100%, 12% 100%, 0% 50%);
+  --sv-chamfer-clip: polygon(
+    14px 0%,
+    100% 0%,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0% 100%,
+    0% 14px
+  );
+}
