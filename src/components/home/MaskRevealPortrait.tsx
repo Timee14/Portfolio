@@ -55,8 +55,8 @@ export function MaskRevealPortrait({
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-[410px] pt-9">
-      {/* Yellow Comic Speech Bubble: SHREYANSH UNMASKED! */}
+    <div className="relative mx-auto w-full max-w-[410px] pt-12">
+      {/* Yellow Comic Speech Bubble: SHREYANSH UNMASKED! (on the left side) */}
       <AnimatePresence>
         {isUnmasked && (
           <motion.div
@@ -68,7 +68,7 @@ export function MaskRevealPortrait({
             animate={{ opacity: 1, y: 0, scale: 1, rotate: -2 }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.9 }}
             transition={{ type: 'spring', stiffness: 420, damping: 24 }}
-            className="absolute top-0 right-2 sm:right-3 z-30 border-2 border-void bg-comic-yellow px-4 py-1.5 shadow-comic-red"
+            className="absolute top-0 left-2 sm:-left-3 z-30 border-2 border-void bg-comic-yellow px-4 py-1.5 shadow-comic-red"
           >
             <div
               aria-hidden="true"
@@ -81,7 +81,7 @@ export function MaskRevealPortrait({
             <svg
               aria-hidden="true"
               viewBox="0 0 24 16"
-              className="absolute -bottom-[14px] left-8 w-5 h-4"
+              className="absolute -bottom-[14px] right-8 w-5 h-4 -scale-x-100"
             >
               <polygon points="2,0 20,0 6,14" fill="#FFCC00" />
               <polyline points="2,0 6,14 20,0" fill="none" stroke="#050810" strokeWidth="2.5" />
