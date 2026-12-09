@@ -18,6 +18,7 @@ import {
   SecretIdentitySection,
   SpiderArsenalSection,
 } from './components/sections';
+import { SpiderArcadeSection } from './components/arcade/SpiderArcadeSection';
 import { usePortfolioData } from './hooks/usePortfolioData';
 
 export function App() {
@@ -78,6 +79,8 @@ export function App() {
         />
 
         <ClassifiedDossierSection profile={data.profile} />
+
+        <SpiderArcadeSection />
 
         <SectionHubPreview profile={data.profile} />
       </main>

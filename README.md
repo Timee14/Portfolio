@@ -10,6 +10,7 @@ Interactive Spider-Man comic book & Stark/Homecoming HUD portfolio built with **
   - `src/components/hud/` — Reusable Spider-HUD & comic primitives (`HudPanel`, `HexButton`, `HoloIndicator`, `RadialMenu`, `ComicBubble`, `SpiderWebPattern`, `GlowingBorder`, `ScanLineOverlay`, `TechGridBackground`, `GlassPanel`, `CinematicReveal`, `ChromaticText`).
   - `src/components/home/` — Suit activation intro (`< 2s`), sticky navbar, city skyline backdrop, mask-reveal portrait, and PDF resume modal.
   - `src/components/sections/` — All 7 professional sections (`Secret Identity`, `Spider Arsenal`, `Multiverse Missions` + case studies, `Mission Logs`, `Origin Story`, `Spider Training`, `Classified Dossier`).
+  - `src/components/arcade/` & `src/game/` — Lazy-loaded Phaser 3 rooftop platformer (`SPIDER-MAN: ACROSS THE CODE-VERSE`) adapted from [Timee14/Mario](https://github.com/Timee14/Mario) with web-swing pendulum physics, web projectiles, robotic sentries, Spider-Sense, mobile touch controls, and `localStorage` high scores.
 - **Backend (`server/`)**
   - Modular monolith following SOLID principles (`routes/`, `controllers/`, `services/`, `repositories/`, `middleware/`, `config/`, `docs/`).
   - Modules: `portfolio`, `monitoring`, `arcade`, `contact`, `auth`, `ai-gateway`.
