@@ -28,8 +28,8 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
         <CinematicReveal direction="left" className="space-y-6">
           {/* Status Badge */}
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-spider-red/50 bg-spider-red/10 px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-ink-primary shadow-[0_0_16px_rgba(255,0,60,0.16)]">
-              <span className="h-2 w-2 rounded-full bg-spider-red" />
+            <span className="inline-flex items-center gap-2.5 rounded-full border border-spider-red/55 bg-spider-red/[0.08] px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F1A6B6] shadow-[0_0_18px_rgba(255,0,60,0.14)]">
+              <span className="h-2 w-2 rounded-full bg-spider-red shadow-[0_0_8px_#FF003C]" />
               YOUR FRIENDLY NEIGHBORHOOD DEVELOPER
             </span>
             <span className="font-mono text-[11px] uppercase tracking-wider text-comic-yellow">
@@ -39,13 +39,30 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
 
           {/* Comic Headline */}
           <div className="space-y-3">
-            <h1 className="font-comic text-4xl sm:text-5xl lg:text-6xl tracking-wide uppercase leading-[1.0] -skew-x-3">
-              <span className="block text-ink-primary drop-shadow-[2px_3px_0_#FF003C]">
+            <h1 className="font-comic text-4xl sm:text-5xl lg:text-[58px] tracking-wide uppercase leading-[1.02] italic">
+              <span
+                className="block text-white"
+                style={{
+                  textShadow: '2.5px 2.5px 0 #FF003C, 4.5px 4.5px 0 rgba(5, 8, 16, 0.9)',
+                }}
+              >
                 WITH GREAT CODE COMES
               </span>
               <span className="block mt-1">
-                <span className="text-spider-red drop-shadow-[2px_3px_0_#050810]">GREAT </span>
-                <span className="text-electric-blue drop-shadow-[2px_3px_0_#050810]">
+                <span
+                  className="text-spider-red"
+                  style={{
+                    textShadow: '2.5px 2.5px 0 #FFFFFF, 4.5px 4.5px 0 rgba(5, 8, 16, 0.9)',
+                  }}
+                >
+                  GREAT{' '}
+                </span>
+                <span
+                  className="text-electric-blue"
+                  style={{
+                    textShadow: '2.5px 2.5px 0 #FFFFFF, 4.5px 4.5px 0 rgba(5, 8, 16, 0.9)',
+                  }}
+                >
                   RESPONSIBILITY.
                 </span>
               </span>

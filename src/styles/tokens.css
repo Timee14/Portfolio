@@ -1,21 +1,21 @@
 :root {
   /* Core Spider-Verse Midnight Red/Blue Palette */
-  --sv-bg-void: #07080F;
-  --sv-bg-hud: #0D101B;
+  --sv-bg-void: #0B0A10;
+  --sv-bg-hud: #11121C;
   --sv-spider-red: #FF003C;
-  --sv-electric-blue: #168BFF;
+  --sv-electric-blue: #0084FF;
   --sv-holo-cyan: #00D9FF;
   --sv-comic-yellow: #FFCC00;
   --sv-text-primary: #F5F7FA;
   --sv-text-secondary: #94A3B8;
 
   /* Derived Surface & Border Tokens */
-  --sv-surface-glass: rgba(13, 16, 27, 0.78);
-  --sv-surface-elevated: rgba(16, 20, 34, 0.9);
+  --sv-surface-glass: rgba(17, 18, 28, 0.8);
+  --sv-surface-elevated: rgba(20, 22, 34, 0.92);
   --sv-border-subtle: rgba(255, 255, 255, 0.12);
-  --sv-border-strong: rgba(22, 139, 255, 0.42);
-  --sv-border-red: rgba(255, 0, 60, 0.5);
-  --sv-border-blue: rgba(22, 139, 255, 0.45);
+  --sv-border-strong: rgba(0, 132, 255, 0.45);
+  --sv-border-red: rgba(255, 0, 60, 0.55);
+  --sv-border-blue: rgba(0, 132, 255, 0.45);
   --sv-border-yellow: rgba(255, 204, 0, 0.55);
 
   /* Typography */
