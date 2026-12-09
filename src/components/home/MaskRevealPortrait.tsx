@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ScanFace, ShieldCheck, UserCheck } from 'lucide-react';
 import { GlowingBorder } from '../hud';
@@ -28,8 +28,23 @@ export function MaskRevealPortrait({
   const [hoverSuppressed, setHoverSuppressed] = useState(false);
   const [maskedImgFailed, setMaskedImgFailed] = useState(false);
   const [portraitImgFailed, setPortraitImgFailed] = useState(false);
+  const [isScanning, setIsScanning] = useState(false);
 
   const isUnmasked = isLockedOpen || (isHovered && !hoverSuppressed);
+
+  useEffect(() => {
+    if (!isUnmasked || prefersReducedMotion) {
+      setIsScanning(false);
+      return;
+    }
+
+    setIsScanning(true);
+    const timer = window.setTimeout(() => {
+      setIsScanning(false);
+    }, 950);
+
+    return () => window.clearTimeout(timer);
+  }, [isUnmasked, prefersReducedMotion]);
 
   const handleToggle = () => {
     setIsLockedOpen((prev) => {
@@ -120,7 +135,7 @@ export function MaskRevealPortrait({
               </span>
             </div>
             <span className="font-mono text-[10px] uppercase tracking-wider text-ink-secondary">
-              {isLockedOpen ? 'LOCKED' : isUnmasked ? 'SCANNING' : 'TAP / HOVER'}
+              {isUnmasked ? (isScanning ? 'SCANNING' : isLockedOpen ? 'LOCKED' : 'VERIFIED') : 'TAP / HOVER'}
             </span>
           </div>
 
@@ -294,32 +309,32 @@ export function MaskRevealPortrait({
               )}
             </div>
 
-            {/* Subtle Holographic Facial Scan Overlay (active when unmasked) */}
+            {/* One-shot Holographic Facial Scan Overlay — stops cleanly once unmasking completes */}
             <AnimatePresence>
-              {isUnmasked && (
+              {isUnmasked && isScanning && (
                 <motion.div
                   aria-hidden="true"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.25 }}
+                  exit={{ opacity: 0, transition: { duration: 0.25 } }}
+                  transition={{ duration: 0.2 }}
                   className="pointer-events-none absolute inset-0 z-10"
                 >
                   {/* Biometric corner targeting brackets around head */}
-                  <div className="absolute left-[54%] top-[7%] h-[33%] w-[36%] -translate-x-1/2">
+                  <div className="absolute left-1/2 top-[9%] h-[33%] w-[36%] -translate-x-1/2">
                     <span className="absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-holo-cyan" />
                     <span className="absolute top-0 right-0 h-4 w-4 border-t-2 border-r-2 border-holo-cyan" />
                     <span className="absolute bottom-0 left-0 h-4 w-4 border-b-2 border-l-2 border-holo-cyan" />
                     <span className="absolute bottom-0 right-0 h-4 w-4 border-b-2 border-r-2 border-holo-cyan" />
                   </div>
 
-                  {/* Animated horizontal facial scan line */}
+                  {/* Single top-to-bottom facial scan pass */}
                   {!prefersReducedMotion && (
                     <motion.div
-                      initial={{ top: '9%' }}
-                      animate={{ top: ['9%', '38%', '9%'] }}
-                      transition={{ duration: 2.6, repeat: Infinity, ease: 'easeInOut' }}
-                      className="absolute left-[36%] right-[10%] h-0.5 bg-gradient-to-r from-transparent via-holo-cyan to-transparent shadow-[0_0_10px_rgba(0,217,255,0.75)]"
+                      initial={{ top: '10%' }}
+                      animate={{ top: '41%' }}
+                      transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute inset-x-[30%] h-0.5 bg-gradient-to-r from-transparent via-holo-cyan to-transparent shadow-[0_0_12px_rgba(0,217,255,0.85)]"
                     />
                   )}
                 </motion.div>
