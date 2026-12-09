@@ -1,11 +1,132 @@
-import { TechGridBackground } from './components/hud';
-import { DesignSystemLab } from './components/DesignSystemLab';
+import { useCallback, useState } from 'react';
+import { Database, RefreshCw } from 'lucide-react';
+import { ScanLineOverlay, TechGridBackground } from './components/hud';
+import {
+  CitySkylineBackdrop,
+  HeroSection,
+  ResumeModal,
+  SectionHubPreview,
+  SpiderNavbar,
+  SuitBootSequence,
+} from './components/home';
+import {
+  ClassifiedDossierSection,
+  MissionLogsSection,
+  MultiverseMissionsSection,
+  OriginAndTrainingSection,
+  ProjectCaseStudyModal,
+  SecretIdentitySection,
+  SpiderArsenalSection,
+} from './components/sections';
+import { usePortfolioData } from './hooks/usePortfolioData';
 
 export function App() {
+  const [bootActive, setBootActive] = useState(true);
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const [activeProjectSlug, setActiveProjectSlug] = useState<string | null>(null);
+
+  const { data, isLoading, source, health, errorMessage, refresh } = usePortfolioData();
+
+  const handleBootComplete = useCallback(() => {
+    setBootActive(false);
+  }, []);
+
+  const handleReplayBoot = useCallback(() => {
+    setBootActive(true);
+  }, []);
+
+  const activeProject =
+    activeProjectSlug !== null
+      ? data.projects.find((p) => p.slug === activeProjectSlug) ?? null
+      : null;
+
   return (
     <div className="relative min-h-screen bg-void text-ink-primary">
       <TechGridBackground />
-      <DesignSystemLab />
+      <CitySkylineBackdrop />
+      <ScanLineOverlay mode="global" />
+
+      <SuitBootSequence isVisible={bootActive} onComplete={handleBootComplete} />
+
+      <SpiderNavbar
+        onOpenResume={() => setResumeOpen(true)}
+        onReplayBoot={handleReplayBoot}
+      />
+
+      <main>
+        <HeroSection onOpenResume={() => setResumeOpen(true)} />
+
+        <SecretIdentitySection profile={data.profile} />
+
+        <SpiderArsenalSection
+          categories={data.skillCategories}
+          skills={data.skills}
+          projects={data.projects}
+          onSelectProject={(slug) => setActiveProjectSlug(slug)}
+        />
+
+        <MultiverseMissionsSection
+          projects={data.projects}
+          onOpenProject={(slug) => setActiveProjectSlug(slug)}
+        />
+
+        <MissionLogsSection experience={data.experience} />
+
+        <OriginAndTrainingSection
+          education={data.education}
+          achievements={data.achievements}
+        />
+
+        <ClassifiedDossierSection profile={data.profile} />
+
+        <SectionHubPreview profile={data.profile} />
+      </main>
+
+      {/* HUD Data Source & Resilience Footer */}
+      <footer className="relative z-10 border-t border-holo-cyan/20 bg-void/90 py-5">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          <div className="font-mono text-xs text-ink-secondary">
+            SPIDER-OS // {data.profile.name} • Verified Resume Source of Truth
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <span
+              data-testid="api-source-badge"
+              title={errorMessage ?? undefined}
+              className={`inline-flex items-center gap-2 rounded-sm border px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider ${
+                source === 'live-api'
+                  ? 'border-holo-cyan/50 bg-holo-cyan/10 text-holo-cyan'
+                  : 'border-comic-yellow/40 bg-comic-yellow/10 text-comic-yellow'
+              }`}
+            >
+              <Database className="h-3.5 w-3.5" />
+              {isLoading
+                ? 'SYNCING API...'
+                : source === 'live-api'
+                  ? `LIVE API (${health?.dependencies.mongodb.status ?? 'ok'})`
+                  : 'STATIC FALLBACK ACTIVE'}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => void refresh()}
+              className="inline-flex items-center gap-1.5 rounded-sm border border-white/15 bg-hud px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-ink-secondary hover:border-holo-cyan hover:text-holo-cyan transition-colors"
+            >
+              <RefreshCw className={`h-3 w-3 ${isLoading ? 'animate-spin' : ''}`} />
+              Sync
+            </button>
+          </div>
+        </div>
+      </footer>
+
+      <ProjectCaseStudyModal
+        project={activeProject}
+        allProjects={data.projects}
+        onClose={() => setActiveProjectSlug(null)}
+        onNavigate={(slug) => setActiveProjectSlug(slug)}
+      />
+
+      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
   );
 }

@@ -1,0 +1,41 @@
+# SPIDER OS — Shreyansh Gupta Developer Portfolio
+
+Interactive Spider-Man comic book & Stark/Homecoming HUD portfolio built with **React + TypeScript + Tailwind CSS + Framer Motion** and backed by a **Node.js + Express.js + MongoDB modular monolith API**.
+
+## Architecture
+
+- **Frontend (`src/`)**
+  - `src/data/portfolioData.ts` — Centralized verified resume & GitHub source-of-truth data.
+  - `src/services/apiClient.ts` & `src/hooks/usePortfolioData.ts` — Centralized HTTP client with `AbortController` timeouts and automatic static fallback during backend outages.
+  - `src/components/hud/` — Reusable Spider-HUD & comic primitives (`HudPanel`, `HexButton`, `HoloIndicator`, `RadialMenu`, `ComicBubble`, `SpiderWebPattern`, `GlowingBorder`, `ScanLineOverlay`, `TechGridBackground`, `GlassPanel`, `CinematicReveal`, `ChromaticText`).
+  - `src/components/home/` — Suit activation intro (`< 2s`), sticky navbar, city skyline backdrop, mask-reveal portrait, and PDF resume modal.
+  - `src/components/sections/` — All 7 professional sections (`Secret Identity`, `Spider Arsenal`, `Multiverse Missions` + case studies, `Mission Logs`, `Origin Story`, `Spider Training`, `Classified Dossier`).
+- **Backend (`server/`)**
+  - Modular monolith following SOLID principles (`routes/`, `controllers/`, `services/`, `repositories/`, `middleware/`, `config/`, `docs/`).
+  - Modules: `portfolio`, `monitoring`, `arcade`, `contact`, `auth`, `ai-gateway`.
+  - Versioned `/api/v1/*` endpoints, OpenAPI 3.1 spec (`GET /api/v1/openapi.json`), Zod validation, structured JSON logging, `X-Request-Id`, CORS, rate limiting, and graceful `SIGTERM`/`SIGINT` shutdown.
+
+## Local Setup
+
+```bash
+# 1. Install frontend & backend dependencies
+npm.cmd install
+npm.cmd --prefix server install
+
+# 2. Optional: seed MongoDB when MONGODB_URI is configured in server/.env
+npm.cmd --prefix server run seed
+
+# 3. Run backend API (port 4000) & frontend dev server (port 5173)
+npm.cmd --prefix server run dev
+npm.cmd run dev
+```
+
+## Verification Commands
+
+```bash
+npm.cmd run typecheck
+npm.cmd run build
+npm.cmd --prefix server run typecheck
+npm.cmd --prefix server run build
+npm.cmd --prefix server test
+```
