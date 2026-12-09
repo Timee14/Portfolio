@@ -1,6 +1,6 @@
 /**
- * Full-bleed animated technical coordinate grid background
- * with calm radial focus vignette to keep foreground HUD readable.
+ * Full-bleed dark Spider-Verse midnight backdrop with subtle crimson upper-left
+ * halftone texture, subtle blueprint grid, and red-blue atmospheric vignette.
  */
 export function TechGridBackground() {
   return (
@@ -8,37 +8,31 @@ export function TechGridBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-void"
     >
-      {/* Minor engineering grid */}
+      {/* Subtle dark engineering grid */}
       <div
-        className="absolute inset-0 opacity-[0.14]"
+        className="absolute inset-0 opacity-[0.07]"
         style={{
           backgroundImage:
-            'linear-gradient(to right, rgba(22, 139, 255, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(22, 139, 255, 0.22) 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
+            'linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
         }}
       />
 
-      {/* Major blueprint grid */}
+      {/* Subtle crimson comic halftone dots in upper-left corner */}
       <div
-        className="absolute inset-0 opacity-[0.16]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, rgba(0, 217, 255, 0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 217, 255, 0.28) 1px, transparent 1px)',
-          backgroundSize: '200px 200px',
-        }}
+        className="absolute top-12 left-0 h-80 w-96 comic-halftone-red opacity-45 [mask-image:radial-gradient(circle_at_top_left,black,transparent_72%)]"
       />
 
-      {/* Subtle atmospheric Spider-Verse color washes */}
-      <div className="absolute -top-40 -left-32 h-[460px] w-[460px] rounded-full bg-spider-red/[0.08] blur-[120px]" />
-      <div className="absolute top-1/3 -right-32 h-[480px] w-[480px] rounded-full bg-electric-blue/[0.08] blur-[130px]" />
-      <div className="absolute -bottom-48 left-1/3 h-[420px] w-[420px] rounded-full bg-holo-cyan/[0.06] blur-[130px]" />
+      {/* Deep crimson & electric blue Spider-Verse ambient washes */}
+      <div className="absolute -top-36 -left-28 h-[460px] w-[460px] rounded-full bg-spider-red/[0.12] blur-[135px]" />
+      <div className="absolute top-1/4 -right-32 h-[480px] w-[480px] rounded-full bg-electric-blue/[0.11] blur-[140px]" />
 
-      {/* Center vignette for contrast discipline */}
+      {/* Center focus vignette */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 35%, transparent 25%, rgba(5, 8, 16, 0.72) 85%, #050810 100%)',
+            'radial-gradient(circle at 50% 35%, transparent 30%, rgba(7, 8, 15, 0.72) 85%, #07080F 100%)',
         }}
       />
     </div>

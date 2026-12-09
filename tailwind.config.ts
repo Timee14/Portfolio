@@ -5,8 +5,8 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        void: '#050810',
-        hud: '#03121E',
+        void: '#07080F',
+        hud: '#0D101B',
         'spider-red': '#FF003C',
         'electric-blue': '#168BFF',
         'holo-cyan': '#00D9FF',
