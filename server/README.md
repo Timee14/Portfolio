@@ -5,17 +5,24 @@ Production-oriented Node.js + Express.js + TypeScript modular monolith for Shrey
 ## Modules
 
 - `src/modules/portfolio/` — `GET /api/v1/profile`, `/projects`, `/projects/:slug`, `/skills`, `/experience`, `/education`, `/achievements`
-- `src/modules/monitoring/` — `GET /api/v1/health` (MongoDB dependency & process telemetry)
+- `src/modules/monitoring/` — `GET /api/v1/health` (MongoDB, PostgreSQL & Redis dependency + process telemetry)
 - `src/modules/contact/` — `POST /api/v1/contact/signals` (Zod-validated + rate-limited)
 - `src/modules/ai-gateway/` — `GET /api/v1/ai/status`, `POST /api/v1/ai/query`
-- `src/modules/arcade/` — `GET /api/v1/arcade/status` (Phase 6 scaffold)
+- `src/modules/arcade/` — Anonymous sessions (`POST /api/v1/arcade/sessions`, `GET /api/v1/arcade/sessions/:id`), idempotent/transactional score submission (`POST /api/v1/arcade/scores`), and Redis Sorted Set leaderboard with PostgreSQL recovery (`GET /api/v1/arcade/leaderboard`)
 - `src/modules/auth/` — `GET /api/v1/auth/status` & Bearer token middleware scaffold
 
-## OpenAPI Specification
+## PostgreSQL & Redis Setup (Phase 7)
 
-- Source file: `src/docs/openapi.json`
-- Regenerate: `npm.cmd run generate:openapi`
-- Live endpoint: `GET /api/v1/openapi.json`
+- SQL migrations live in `src/db/migrations/001_create_arcade_tables.sql` (`game_sessions` & `game_scores`).
+- Run migrations when `DATABASE_URL` is set: `npm.cmd run migrate`
+- PostgreSQL acts as the persistent source of truth; Redis Sorted Sets (`spider_os:arcade:leaderboard`) optimize leaderboard reads and recover automatically from PostgreSQL after a cache flush.
+- When `DATABASE_URL` / `REDIS_URL` are omitted, Arcade automatically runs with an in-memory fallback store so local development and frontend tests continue seamlessly.
+- **Anti-Cheat Limitation:** Session checks, speed/rate plausibility validation, and duplicate prevention mitigate basic tampering, **but a browser-based game cannot provide perfect anti-cheat protection without server-authoritative gameplay**.
+
+## OpenAPI & Postman
+
+- OpenAPI source file: `src/docs/openapi.json` (Regenerate: `npm.cmd run generate:openapi`, Live endpoint: `GET /api/v1/openapi.json`)
+- Postman Collection (v2.1): `src/docs/spider-os.postman_collection.json`
 
 ## Environment Variables (`server/.env`)
 
@@ -24,6 +31,8 @@ See `server/.env.example`:
 - `NODE_ENV=development`
 - `CORS_ORIGIN=http://localhost:5173,http://127.0.0.1:4173`
 - `MONGODB_URI=` (optional; automatically runs with verified static repository fallback when empty/unreachable)
+- `DATABASE_URL=` (optional; PostgreSQL connection string for persistent `game_sessions` and `game_scores`)
+- `REDIS_URL=` (optional; Redis connection string for Sorted Set leaderboard caching)
 - `RATE_LIMIT_WINDOW_MS=900000`
-- `RATE_LIMIT_MAX=120`
+- `RATE_LIMIT_MAX=600`
 - `LOG_LEVEL=info`

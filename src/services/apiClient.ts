@@ -30,7 +30,51 @@ export interface HealthSnapshot {
       status: 'connected' | 'fallback' | 'disconnected';
       latencyMs: number | null;
     };
+    postgresql?: {
+      status: 'connected' | 'fallback' | 'disconnected';
+      latencyMs: number | null;
+    };
+    redis?: {
+      status: 'connected' | 'fallback' | 'disconnected';
+      latencyMs: number | null;
+    };
   };
+}
+
+export interface ArcadeSessionResponse {
+  sessionId: string;
+  playerAlias: string;
+  startedAt: string;
+  completedAt: string | null;
+  status: 'active' | 'completed' | 'expired';
+}
+
+export interface ArcadeScoreRecord {
+  scoreId: string;
+  sessionId: string;
+  idempotencyKey: string;
+  playerAlias: string;
+  score: number;
+  distance: number;
+  duration: number;
+  createdAt: string;
+}
+
+export interface ArcadeLeaderboardEntry {
+  rank: number;
+  scoreId: string;
+  sessionId: string;
+  playerAlias: string;
+  score: number;
+  distance: number;
+  duration: number;
+  createdAt: string;
+}
+
+export interface ArcadeLeaderboardPayload {
+  entries: ArcadeLeaderboardEntry[];
+  source: 'redis-cache' | 'database-recovered' | 'database';
+  storage: 'postgresql' | 'memory-fallback';
 }
 
 export interface PortfolioFetchResult {
@@ -71,6 +115,7 @@ export async function requestJson<T>(
     timeoutMs?: number;
     method?: 'GET' | 'POST';
     body?: unknown;
+    headers?: Record<string, string>;
   } = {},
 ): Promise<T> {
   const baseUrl = options.baseUrl ?? getApiBaseUrl();
@@ -84,6 +129,7 @@ export async function requestJson<T>(
       signal: controller.signal,
       headers: {
         'Content-Type': 'application/json',
+        ...(options.headers ?? {}),
       },
       ...(options.body !== undefined ? { body: JSON.stringify(options.body) } : {}),
     });
@@ -135,6 +181,46 @@ export const portfolioApi = {
   getAchievements: (baseUrl?: string) =>
     requestJson<AchievementEntry[]>('/api/v1/achievements', { baseUrl }),
   getHealth: (baseUrl?: string) => requestJson<HealthSnapshot>('/api/v1/health', { baseUrl }),
+};
+
+export const arcadeApi = {
+  createSession: (playerAlias?: string, baseUrl?: string) =>
+    requestJson<ArcadeSessionResponse>('/api/v1/arcade/sessions', {
+      baseUrl,
+      method: 'POST',
+      body: { playerAlias },
+    }),
+
+  getSession: (id: string, baseUrl?: string) =>
+    requestJson<ArcadeSessionResponse>(`/api/v1/arcade/sessions/${encodeURIComponent(id)}`, {
+      baseUrl,
+    }),
+
+  submitScore: (
+    payload: {
+      sessionId: string;
+      idempotencyKey: string;
+      score: number;
+      distance: number;
+      duration: number;
+    },
+    baseUrl?: string,
+  ) =>
+    requestJson<{
+      entry: ArcadeScoreRecord;
+      idempotentReplay: boolean;
+      storage: 'postgresql' | 'memory-fallback';
+    }>('/api/v1/arcade/scores', {
+      baseUrl,
+      method: 'POST',
+      headers: { 'Idempotency-Key': payload.idempotencyKey },
+      body: payload,
+    }),
+
+  getLeaderboard: (limit = 10, baseUrl?: string) =>
+    requestJson<ArcadeLeaderboardPayload>(`/api/v1/arcade/leaderboard?limit=${limit}`, {
+      baseUrl,
+    }),
 };
 
 /**

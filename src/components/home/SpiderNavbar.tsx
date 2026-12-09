@@ -31,13 +31,13 @@ export function SpiderNavbar({ onOpenResume, onReplayBoot }: SpiderNavbarProps) 
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/[0.08] bg-[#0B0C14]/95 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-3 px-4 py-2.5 sm:px-6 lg:px-8">
         {/* Brand Emblem */}
         <a
           href="#spider-hq"
-          className="group flex items-center gap-3 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded-sm"
+          className="group flex min-w-0 items-center gap-2 sm:gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded-sm"
         >
-          <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#FF003C] via-[#9C2F97] to-[#0084FF] shadow-[0_0_16px_rgba(255,0,60,0.42)]">
+          <span className="relative flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FF003C] via-[#9C2F97] to-[#0084FF] shadow-[0_0_16px_rgba(255,0,60,0.42)]">
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[#12131F]">
               <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" aria-hidden="true">
                 <ellipse cx="12" cy="10" rx="2.3" ry="2.8" fill="currentColor" />
@@ -51,7 +51,7 @@ export function SpiderNavbar({ onOpenResume, onReplayBoot }: SpiderNavbarProps) 
               </svg>
             </span>
           </span>
-          <span className="font-comic text-xl sm:text-[22px] tracking-wider uppercase italic leading-none bg-gradient-to-r from-[#FFFFFF] via-[#FF3366] via-55% to-[#0084FF] bg-clip-text text-transparent pr-1">
+          <span className="font-comic text-base sm:text-[22px] tracking-wider uppercase italic leading-none bg-gradient-to-r from-[#FFFFFF] via-[#FF3366] via-55% to-[#0084FF] bg-clip-text text-transparent pr-1 truncate">
             SHREYANSH // SPIDER-DEV
           </span>
         </a>

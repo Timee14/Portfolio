@@ -2,12 +2,22 @@ import type { NextFunction, Request, Response } from 'express';
 import { Router } from 'express';
 import { getDatabaseHealth } from '../../config/database.js';
 import { env } from '../../config/env.js';
+import { getPostgresHealth } from '../../config/postgres.js';
+import { getRedisHealth } from '../../config/redis.js';
 
 export class MonitoringService {
   async getHealthStatus() {
-    const db = await getDatabaseHealth();
+    const [mongodb, postgresql, redis] = await Promise.all([
+      getDatabaseHealth(),
+      getPostgresHealth(),
+      getRedisHealth(),
+    ]);
     const memory = process.memoryUsage();
-    const status = db.status === 'disconnected' ? 'degraded' : 'ok';
+    const anyDisconnected =
+      mongodb.status === 'disconnected' ||
+      postgresql.status === 'disconnected' ||
+      redis.status === 'disconnected';
+    const status = anyDisconnected ? 'degraded' : 'ok';
 
     return {
       status,
@@ -17,7 +27,9 @@ export class MonitoringService {
       uptimeSeconds: Math.round(process.uptime()),
       timestamp: new Date().toISOString(),
       dependencies: {
-        mongodb: db,
+        mongodb,
+        postgresql,
+        redis,
       },
       process: {
         rssMb: Math.round(memory.rss / (1024 * 1024)),

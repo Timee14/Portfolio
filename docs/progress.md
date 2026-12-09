@@ -52,7 +52,32 @@
   - `docs/screenshots/desktop-arcade.png`
   - `docs/screenshots/mobile-arcade.png`
 
+### Phase 7 — PostgreSQL and Redis Leaderboard (Completed)
+- **PostgreSQL Schema & Migrations (`server/src/db/migrations/001_create_arcade_tables.sql`, `server/src/db/migrate.ts`):**
+  - `game_sessions` (`session_id`, `player_alias`, `started_at`, `completed_at`, `status`)
+  - `game_scores` (`score_id`, `session_id` UNIQUE, `score`, `distance`, `duration`, `idempotency_key` UNIQUE, `created_at`) + leaderboard index (`score DESC, distance DESC, duration ASC`).
+- **Redis Sorted Sets & Cache Recovery (`server/src/modules/arcade/arcade.cache.ts`):**
+  - `RedisLeaderboardCache` (`spider_os:arcade:leaderboard` Sorted Set + `spider_os:arcade:entries` Hash) with automatic recovery from PostgreSQL (`source: 'database-recovered'`) on cache miss/flush.
+- **Arcade Backend APIs (`server/src/modules/arcade/`):**
+  - `POST /api/v1/arcade/sessions` — Create anonymous gameplay session (no account registration required).
+  - `GET /api/v1/arcade/sessions/:id` — Inspect session status and recorded score.
+  - `POST /api/v1/arcade/scores` — Transactional (`BEGIN`/`SELECT ... FOR UPDATE`/`COMMIT`) score submission with `idempotencyKey` replay (`200`), duplicate prevention (`409 DUPLICATE_SUBMISSION`), server-side plausibility validation (`422 SCORE_VALIDATION_FAILED`), and dedicated write rate limiting (`30 req/min`).
+  - `GET /api/v1/arcade/leaderboard` — Top scores served from Redis Sorted Sets or PostgreSQL with automatic in-memory fallback when external DB/Redis env vars are unset.
+  - Updated `GET /api/v1/health` to report `mongodb`, `postgresql`, and `redis` dependency states.
+- **Frontend Integration (`src/services/apiClient.ts`, `src/components/arcade/SpiderArcadeSection.tsx`):**
+  - Added anonymous player alias field, automatic session start on Mission Launch / Restart, idempotent score submission on run completion/game over, futuristic **Code-Verse Global Leaderboard** panel (`data-testid="arcade-leaderboard"`), and seamless `localStorage` fallback when the API/DB is offline.
+  - Fixed responsive mobile header sizing in `src/components/home/SpiderNavbar.tsx` so mobile (`390x844`) renders with zero horizontal overflow.
+- **Security & Anti-Cheat Note:**
+  - Server-side session lifecycle checks, elapsed-time comparison, speed/point-rate caps, and idempotency keys block naive tampering and replay attacks, **however a browser-based game cannot provide perfect anti-cheat protection without server-authoritative gameplay**.
+- **API Documentation:**
+  - Updated OpenAPI 3.1 spec (`server/src/docs/openapi.json` via `npm.cmd --prefix server run generate:openapi`).
+  - Added Postman v2.1 collection (`server/src/docs/spider-os.postman_collection.json`).
+- **Phase 7 Verification Results:**
+  - Backend + Arcade Suite (`npm.cmd --prefix server test` — `tests/api.test.ts`, `tests/arcade.test.ts`): **13/13 PASS**.
+  - Integration + Game Engine Suite (`tsx --test tests/frontend-api-integration.test.ts tests/spider-arcade.test.ts`): **8/8 PASS**.
+  - Live Playwright E2E Verification (`http://localhost:5173/` <-> `http://localhost:4000`, desktop `1440x900` & mobile `390x844`): verified `201`/`200`/`409` score submission flow, leaderboard rendering, zero console/page errors, zero horizontal overflow; screenshot saved at `docs/screenshots/desktop-leaderboard.png`.
+
 ---
 
 ## Next Up
-- **Phase 7** (Pending — stopped cleanly before Phase 7 as requested).
+- **Phase 8** (Pending — stopped cleanly before Phase 8 as requested).

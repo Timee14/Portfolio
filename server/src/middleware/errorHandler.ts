@@ -33,6 +33,18 @@ export class UnauthorizedError extends AppError {
   }
 }
 
+export class ConflictError extends AppError {
+  constructor(message: string, details?: unknown) {
+    super(409, 'DUPLICATE_SUBMISSION', message, details);
+  }
+}
+
+export class UnprocessableEntityError extends AppError {
+  constructor(message: string, details?: unknown) {
+    super(422, 'SCORE_VALIDATION_FAILED', message, details);
+  }
+}
+
 export function notFoundHandler(req: Request, _res: Response, next: NextFunction): void {
   next(new NotFoundError(`Route not found: ${req.method} ${req.originalUrl}`));
 }

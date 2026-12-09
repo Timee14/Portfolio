@@ -28,3 +28,17 @@ export const strictSignalRateLimiter = rateLimit({
     },
   },
 });
+
+export const arcadeWriteRateLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    error: {
+      code: 'ARCADE_RATE_LIMIT_EXCEEDED',
+      message: 'Too many arcade session or score submissions. Please slow down.',
+    },
+  },
+});

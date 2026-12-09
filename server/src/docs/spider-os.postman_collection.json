@@ -1,0 +1,144 @@
+{
+  "info": {
+    "name": "SPIDER OS Portfolio & Arcade API",
+    "_postman_id": "a7c2e4b0-94c8-4c11-9d21-01spiderosv1",
+    "description": "Postman v2.1 collection for SPIDER OS modular monolith API (Portfolio, Monitoring, Arcade Sessions/Scores/Leaderboard, Contact, Auth, AI Gateway).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "sessionId", "value": "" },
+    { "key": "idempotencyKey", "value": "postman-run-0001" }
+  ],
+  "item": [
+    {
+      "name": "Monitoring",
+      "item": [
+        {
+          "name": "Health Check (Mongo + Postgres + Redis)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/health"
+          }
+        },
+        {
+          "name": "OpenAPI 3.1 Specification",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/openapi.json"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Portfolio",
+      "item": [
+        { "name": "Get Profile", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/profile" } },
+        { "name": "Get Projects", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/projects" } },
+        {
+          "name": "Get Project By Slug",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/enterprise-rag-knowledge-platform"
+          }
+        },
+        { "name": "Get Skills", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/skills" } },
+        { "name": "Get Experience", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/experience" } },
+        { "name": "Get Education", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/education" } },
+        { "name": "Get Achievements", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/achievements" } }
+      ]
+    },
+    {
+      "name": "Spider Arcade (PostgreSQL + Redis)",
+      "item": [
+        {
+          "name": "Arcade Status",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/arcade/status" }
+        },
+        {
+          "name": "Create Anonymous Game Session",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json?.data?.sessionId) { pm.collectionVariables.set('sessionId', json.data.sessionId); }"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"playerAlias\": \"SHREYANSH-2027\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/arcade/sessions"
+          }
+        },
+        {
+          "name": "Get Session By ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/arcade/sessions/{{sessionId}}"
+          }
+        },
+        {
+          "name": "Submit Score (Idempotent)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Idempotency-Key", "value": "{{idempotencyKey}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sessionId\": \"{{sessionId}}\",\n  \"score\": 850,\n  \"distance\": 64,\n  \"duration\": 18.5\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/arcade/scores"
+          }
+        },
+        {
+          "name": "Get Global Leaderboard",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/arcade/leaderboard?limit=10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contact & AI Gateway",
+      "item": [
+        {
+          "name": "Send Web Signal",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"senderName\": \"Tech Recruiter\",\n  \"senderEmail\": \"recruiter@example.com\",\n  \"subject\": \"Backend Engineering Role\",\n  \"message\": \"Interested in discussing backend & distributed systems opportunities.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/contact/signals"
+          }
+        },
+        {
+          "name": "AI Gateway Query",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"Summarize Shreyansh Gupta's RAG architecture experience\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/ai/query"
+          }
+        },
+        { "name": "Auth Module Status", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/auth/status" } }
+      ]
+    }
+  ]
+}

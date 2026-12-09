@@ -278,10 +278,184 @@
         "tags": [
           "Arcade"
         ],
-        "summary": "Check Spider Arcade module status",
+        "summary": "Check Spider Arcade module status and PostgreSQL/Redis readiness",
         "responses": {
           "200": {
             "description": "Arcade module status"
+          }
+        }
+      }
+    },
+    "/api/v1/arcade/sessions": {
+      "post": {
+        "tags": [
+          "Arcade"
+        ],
+        "summary": "Create an anonymous game session (no registration required)",
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "playerAlias": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 40
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Anonymous session created"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          }
+        }
+      }
+    },
+    "/api/v1/arcade/sessions/{id}": {
+      "get": {
+        "tags": [
+          "Arcade"
+        ],
+        "summary": "Get game session metadata and submitted score by session UUID",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Session details"
+          },
+          "400": {
+            "description": "Invalid UUID format"
+          },
+          "404": {
+            "description": "Session not found"
+          }
+        }
+      }
+    },
+    "/api/v1/arcade/scores": {
+      "post": {
+        "tags": [
+          "Arcade"
+        ],
+        "summary": "Submit an idempotent, server-validated arcade run score",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "minLength": 6,
+              "maxLength": 120
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "sessionId",
+                  "score",
+                  "distance",
+                  "duration"
+                ],
+                "properties": {
+                  "sessionId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "idempotencyKey": {
+                    "type": "string",
+                    "minLength": 6,
+                    "maxLength": 120
+                  },
+                  "score": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "distance": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "duration": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Idempotent replay returning existing score"
+          },
+          "201": {
+            "description": "Score recorded transactionally and cached in Redis"
+          },
+          "400": {
+            "description": "Validation error"
+          },
+          "404": {
+            "description": "Session not found"
+          },
+          "409": {
+            "description": "Duplicate submission for completed session"
+          },
+          "422": {
+            "description": "Score/duration/speed failed server sanity validation"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          }
+        }
+      }
+    },
+    "/api/v1/arcade/leaderboard": {
+      "get": {
+        "tags": [
+          "Arcade"
+        ],
+        "summary": "Fetch top leaderboard scores (Redis Sorted Set with PostgreSQL recovery)",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ordered leaderboard entries"
           }
         }
       }

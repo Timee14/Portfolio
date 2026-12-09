@@ -2,9 +2,11 @@ import { createApp } from './app.js';
 import { connectDatabase, disconnectDatabase } from './config/database.js';
 import { env } from './config/env.js';
 import { logger } from './config/logger.js';
+import { connectPostgres, disconnectPostgres } from './config/postgres.js';
+import { connectRedis, disconnectRedis } from './config/redis.js';
 
 async function bootstrap() {
-  await connectDatabase();
+  await Promise.all([connectDatabase(), connectPostgres(), connectRedis()]);
 
   const app = createApp();
   const server = app.listen(env.PORT, () => {
@@ -20,11 +22,10 @@ async function bootstrap() {
       if (closeErr) {
         logger.error('Error closing HTTP server', { error: closeErr.message });
       }
-      await disconnectDatabase();
+      await Promise.all([disconnectDatabase(), disconnectPostgres(), disconnectRedis()]);
       process.exit(closeErr ? 1 : 0);
     });
 
-    // Force-exit safety timeout if connections hang
     setTimeout(() => {
       logger.warn('Forced exit after shutdown timeout');
       process.exit(1);

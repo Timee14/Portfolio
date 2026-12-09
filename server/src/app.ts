@@ -13,10 +13,13 @@ import {
   createAiGatewayRouter,
 } from './modules/ai-gateway/aiGateway.module.js';
 import {
-  ArcadeController,
-  ArcadeService,
-  createArcadeRouter,
-} from './modules/arcade/arcade.module.js';
+  RedisLeaderboardCache,
+  type RedisSortedSetClient,
+} from './modules/arcade/arcade.cache.js';
+import { ArcadeController, createArcadeRouter } from './modules/arcade/arcade.routes.js';
+import { ResilientArcadeRepository } from './modules/arcade/arcade.repository.js';
+import { ArcadeService } from './modules/arcade/arcade.service.js';
+import type { IArcadeRepository } from './modules/arcade/arcade.types.js';
 import { AuthService, createAuthRouter } from './modules/auth/auth.module.js';
 import {
   ContactController,
@@ -39,6 +42,8 @@ import { PortfolioService } from './modules/portfolio/portfolio.service.js';
 
 export interface AppDependencies {
   portfolioRepository?: IPortfolioRepository;
+  arcadeRepository?: IArcadeRepository;
+  leaderboardCacheClient?: RedisSortedSetClient | null;
 }
 
 /**
@@ -71,7 +76,9 @@ export function createApp(deps: AppDependencies = {}) {
   const monitoringService = new MonitoringService();
   const monitoringController = new MonitoringController(monitoringService);
 
-  const arcadeService = new ArcadeService();
+  const arcadeRepository = deps.arcadeRepository ?? new ResilientArcadeRepository();
+  const leaderboardCache = new RedisLeaderboardCache(deps.leaderboardCacheClient);
+  const arcadeService = new ArcadeService(arcadeRepository, leaderboardCache);
   const arcadeController = new ArcadeController(arcadeService);
 
   const contactRepository = new InMemoryContactRepository();
