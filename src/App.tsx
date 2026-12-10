@@ -1,10 +1,9 @@
-import { useCallback, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Database, Lock, RefreshCw } from 'lucide-react';
 import { ScanLineOverlay, TechGridBackground } from './components/hud';
 import {
   CitySkylineBackdrop,
   HeroSection,
-  ResumeModal,
   SpiderNavbar,
   SuitBootSequence,
 } from './components/home';
@@ -13,20 +12,125 @@ import {
   MissionLogsSection,
   MultiverseMissionsSection,
   OriginAndTrainingSection,
-  ProjectCaseStudyModal,
   SecretIdentitySection,
   SpiderArsenalSection,
 } from './components/sections';
-import { SpiderArcadeSection } from './components/arcade/SpiderArcadeSection';
-import { KarenAssistantSection } from './components/ai/KarenAssistantSection';
-import { WebSignalSection } from './components/contact/WebSignalSection';
-import { AdminDashboardModal } from './components/admin/AdminDashboardModal';
 import { SpiderControlDock } from './components/interactive/SpiderControlDock';
-import { SpiderTerminalPanel } from './components/interactive/SpiderTerminalPanel';
-import { SuitTelemetryPanel } from './components/interactive/SuitTelemetryPanel';
 import { WebSwingTopButton } from './components/interactive/WebSwingTopButton';
 import { usePortfolioData } from './hooks/usePortfolioData';
 import { useSpiderPreferences } from './hooks/useSpiderPreferences';
+
+// Code-split below-the-fold interactive panels & modals to minimize initial JS payload
+const LazySpiderArcadeSection = lazy(() =>
+  import('./components/arcade/SpiderArcadeSection').then((m) => ({
+    default: m.SpiderArcadeSection,
+  })),
+);
+const LazyKarenAssistantSection = lazy(() =>
+  import('./components/ai/KarenAssistantSection').then((m) => ({
+    default: m.KarenAssistantSection,
+  })),
+);
+const LazySpiderTerminalPanel = lazy(() =>
+  import('./components/interactive/SpiderTerminalPanel').then((m) => ({
+    default: m.SpiderTerminalPanel,
+  })),
+);
+const LazySuitTelemetryPanel = lazy(() =>
+  import('./components/interactive/SuitTelemetryPanel').then((m) => ({
+    default: m.SuitTelemetryPanel,
+  })),
+);
+const LazyWebSignalSection = lazy(() =>
+  import('./components/contact/WebSignalSection').then((m) => ({
+    default: m.WebSignalSection,
+  })),
+);
+const LazyProjectCaseStudyModal = lazy(() =>
+  import('./components/sections/ProjectCaseStudyModal').then((m) => ({
+    default: m.ProjectCaseStudyModal,
+  })),
+);
+const LazyResumeModal = lazy(() =>
+  import('./components/home/ResumeModal').then((m) => ({
+    default: m.ResumeModal,
+  })),
+);
+const LazyAdminDashboardModal = lazy(() =>
+  import('./components/admin/AdminDashboardModal').then((m) => ({
+    default: m.AdminDashboardModal,
+  })),
+);
+
+function SectionSkeleton({ minHeight = '260px' }: { minHeight?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className="mx-auto my-6 max-w-7xl px-4 sm:px-6 lg:px-8"
+      style={{ minHeight }}
+    >
+      <div className="h-full w-full rounded-sm border border-white/10 bg-hud/40 p-6 font-mono text-xs text-ink-secondary">
+        INITIALIZING SPIDER-OS MODULE...
+      </div>
+    </div>
+  );
+}
+
+function LazyOnView({
+  anchorId,
+  minHeight = '260px',
+  children,
+}: {
+  anchorId: string;
+  minHeight?: string;
+  children: ReactNode;
+}) {
+  const hostRef = useRef<HTMLDivElement | null>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    if (visible) return;
+    const checkHash = () => {
+      if (window.location.hash === `#${anchorId}`) {
+        setVisible(true);
+      }
+    };
+    checkHash();
+    window.addEventListener('hashchange', checkHash);
+
+    const el = hostRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return () => window.removeEventListener('hashchange', checkHash);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '650px 0px' },
+    );
+    observer.observe(el);
+
+    return () => {
+      window.removeEventListener('hashchange', checkHash);
+      observer.disconnect();
+    };
+  }, [anchorId, visible]);
+
+  return (
+    <div ref={hostRef} id={visible ? undefined : anchorId} className="scroll-mt-20">
+      {visible ? (
+        <Suspense fallback={<SectionSkeleton minHeight={minHeight} />}>{children}</Suspense>
+      ) : (
+        <SectionSkeleton minHeight={minHeight} />
+      )}
+    </div>
+  );
+}
 
 export function App() {
   const [bootActive, setBootActive] = useState(true);
@@ -101,22 +205,34 @@ export function App() {
 
         <ClassifiedDossierSection profile={data.profile} />
 
-        {!proMode && <SpiderArcadeSection />}
+        {!proMode && (
+          <LazyOnView anchorId="spider-arcade" minHeight="420px">
+            <LazySpiderArcadeSection />
+          </LazyOnView>
+        )}
 
-        <KarenAssistantSection />
+        <LazyOnView anchorId="karen-ai" minHeight="360px">
+          <LazyKarenAssistantSection />
+        </LazyOnView>
 
-        <SpiderTerminalPanel
-          portfolio={data}
-          soundEnabled={soundEnabled}
-          onOpenResume={() => setResumeOpen(true)}
-        />
+        <LazyOnView anchorId="spider-terminal" minHeight="280px">
+          <LazySpiderTerminalPanel
+            portfolio={data}
+            soundEnabled={soundEnabled}
+            onOpenResume={() => setResumeOpen(true)}
+          />
+        </LazyOnView>
 
-        <SuitTelemetryPanel onOpenAdmin={() => setAdminOpen(true)} />
+        <LazyOnView anchorId="suit-telemetry" minHeight="260px">
+          <LazySuitTelemetryPanel onOpenAdmin={() => setAdminOpen(true)} />
+        </LazyOnView>
 
-        <WebSignalSection
-          profile={data.profile}
-          onOpenResume={() => setResumeOpen(true)}
-        />
+        <LazyOnView anchorId="web-signal" minHeight="300px">
+          <LazyWebSignalSection
+            profile={data.profile}
+            onOpenResume={() => setResumeOpen(true)}
+          />
+        </LazyOnView>
       </main>
 
       <WebSwingTopButton soundEnabled={soundEnabled} />
@@ -168,21 +284,33 @@ export function App() {
         </div>
       </footer>
 
-      <ProjectCaseStudyModal
-        project={activeProject}
-        allProjects={data.projects}
-        onClose={() => setActiveProjectSlug(null)}
-        onNavigate={(slug) => setActiveProjectSlug(slug)}
-      />
+      {activeProject && (
+        <Suspense fallback={null}>
+          <LazyProjectCaseStudyModal
+            project={activeProject}
+            allProjects={data.projects}
+            onClose={() => setActiveProjectSlug(null)}
+            onNavigate={(slug) => setActiveProjectSlug(slug)}
+          />
+        </Suspense>
+      )}
 
-      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
+      {resumeOpen && (
+        <Suspense fallback={null}>
+          <LazyResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
+        </Suspense>
+      )}
 
-      <AdminDashboardModal
-        isOpen={adminOpen}
-        onClose={() => setAdminOpen(false)}
-        projects={data.projects}
-        onProjectsUpdated={() => void refresh()}
-      />
+      {adminOpen && (
+        <Suspense fallback={null}>
+          <LazyAdminDashboardModal
+            isOpen={adminOpen}
+            onClose={() => setAdminOpen(false)}
+            projects={data.projects}
+            onProjectsUpdated={() => void refresh()}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

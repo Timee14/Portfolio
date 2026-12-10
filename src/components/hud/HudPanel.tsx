@@ -103,7 +103,7 @@ export function HudPanel({
       />
 
       {(title || code || statusText) && (
-        <header className="relative flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-white/10 bg-void/50">
+        <div className="relative flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-white/10 bg-void/50">
           <div className="flex items-center gap-2.5">
             <span className={`h-2 w-2 rounded-full ${styles.dot}`} />
             {code && (
@@ -122,7 +122,7 @@ export function HudPanel({
               {statusText}
             </span>
           )}
-        </header>
+        </div>
       )}
 
       <div className="relative p-5">{children}</div>

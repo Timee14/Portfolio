@@ -7,10 +7,10 @@ interface SuitBootSequenceProps {
 }
 
 const BOOT_LINES = [
-  { text: 'SPIDER OS INITIALIZING...', accent: 'text-holo-cyan', delayMs: 30 },
-  { text: 'ESTABLISHING WEB CONNECTION...', accent: 'text-electric-blue', delayMs: 280 },
-  { text: 'IDENTITY VERIFIED: SHREYANSH GUPTA', accent: 'text-comic-yellow', delayMs: 560 },
-  { text: 'SUIT ONLINE.', accent: 'text-spider-red', delayMs: 840 },
+  { text: 'SPIDER OS INITIALIZING...', accent: 'text-holo-cyan', delayMs: 0 },
+  { text: 'ESTABLISHING WEB CONNECTION...', accent: 'text-electric-blue', delayMs: 140 },
+  { text: 'IDENTITY VERIFIED: SHREYANSH GUPTA', accent: 'text-comic-yellow', delayMs: 280 },
+  { text: 'SUIT ONLINE.', accent: 'text-spider-red', delayMs: 420 },
 ] as const;
 
 /**
@@ -39,9 +39,9 @@ export function SuitBootSequence({ isVisible, onComplete }: SuitBootSequenceProp
       timers.push(window.setTimeout(() => setStepIndex(idx + 1), line.delayMs));
     });
 
-    // Eye-shaped mask opening at 0.98s, complete at 1.32s (< 1.6s incl. exit)
-    timers.push(window.setTimeout(() => setEyesOpen(true), 980));
-    timers.push(window.setTimeout(() => onComplete(), 1320));
+    // Eye-shaped mask opening at 0.52s, complete at 0.72s for fast mobile LCP
+    timers.push(window.setTimeout(() => setEyesOpen(true), 520));
+    timers.push(window.setTimeout(() => onComplete(), 720));
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' || e.key === ' ') {

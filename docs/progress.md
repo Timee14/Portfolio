@@ -137,5 +137,18 @@
 
 ---
 
+### Phase 11 — Testing and Performance Optimization (Completed)
+- **Optimizations Applied:**
+  - Compressed & aligned portrait images (`spiderman-masked.webp` `24.1 KB`, `spiderman-unmasked.webp` `92.1 KB`, ~95% reduction) with `<picture>`, `width`/`height`, and `fetchPriority="high"`.
+  - Added Rollup `manualChunks` (`vite.config.ts`) + viewport-deferred lazy loading (`LazyOnView`) for below-the-fold sections & modals, reducing initial entry bundle from `567.49 KB` to `326.57 KB` (`96.78 KB` gzip).
+  - Uninstalled unused `vitest` (`51` packages removed in `server/`), added `public/robots.txt`, fixed preview CORS origin (`http://localhost:4173`), enforced single `<header>` landmark (`HudPanel.tsx`), and fixed mobile grid overflow (`HeroSection.tsx`) & desktop navbar truncation (`SpiderNavbar.tsx`).
+  - Refactored `server/src/server.ts` (`startServerWithLifecycle`) and verified graceful shutdown + MongoDB/Redis failure resilience (`server/tests/phase11-resilience-shutdown.test.ts`).
+- **Measured Results (`docs/testing-report.md`):**
+  - Python `pytest` (`6/6`), Express backend (`26/26`), Frontend & Arcade suites (`13/13`), Multi-viewport Playwright (`1440x900`, `768x1024`, `390x844`) — **ALL PASS**.
+  - Lighthouse 13.8.0 (`vite preview`): **Desktop `100 / 100 / 100 / 100` (`LCP 0.6s`, `TBT 0ms`)**, **Mobile `87 / 100 / 100 / 100` (`CLS 0.001`)**.
+  - Final screenshots: `docs/screenshots/final-desktop.png`, `docs/screenshots/final-tablet.png`, `docs/screenshots/final-mobile.png`.
+
+---
+
 ## Next Up
-- **Phase 11** (Pending — stopped cleanly before Phase 11 as requested).
+- **Phase 12** (Pending — stopped cleanly before Phase 12 as requested).

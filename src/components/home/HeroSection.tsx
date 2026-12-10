@@ -21,11 +21,11 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
   return (
     <section
       id="spider-hq"
-      className="relative z-10 mx-auto max-w-7xl px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-20 lg:px-8"
+      className="relative z-10 mx-auto max-w-7xl overflow-x-clip px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-20 lg:px-8"
     >
       <div className="grid gap-10 lg:grid-cols-[1.18fr_0.82fr] lg:items-center lg:gap-12">
         {/* Left Column */}
-        <CinematicReveal direction="left" className="space-y-6">
+        <CinematicReveal direction="left" className="min-w-0 space-y-6">
           {/* Status Badge */}
           <div className="flex flex-wrap items-center gap-3">
             <span className="inline-flex items-center gap-2.5 rounded-full border border-spider-red/55 bg-spider-red/[0.08] px-4 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F1A6B6] shadow-[0_0_18px_rgba(255,0,60,0.14)]">
@@ -156,7 +156,7 @@ export function HeroSection({ onOpenResume }: HeroSectionProps) {
         </CinematicReveal>
 
         {/* Right Column: Interactive Mask-Reveal Portrait */}
-        <CinematicReveal direction="right" delay={0.1}>
+        <CinematicReveal direction="right" delay={0.1} className="min-w-0">
           <MaskRevealPortrait />
         </CinematicReveal>
       </div>

@@ -35,7 +35,7 @@ export function SpiderNavbar({ onOpenResume, onReplayBoot }: SpiderNavbarProps) 
         {/* Brand Emblem */}
         <a
           href="#spider-hq"
-          className="group flex min-w-0 items-center gap-2 sm:gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded-sm"
+          className="group flex min-w-0 xl:shrink-0 items-center gap-2 sm:gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue rounded-sm"
         >
           <span className="relative flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#FF003C] via-[#9C2F97] to-[#0084FF] shadow-[0_0_16px_rgba(255,0,60,0.42)]">
             <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white text-[#12131F]">
@@ -64,7 +64,7 @@ export function SpiderNavbar({ onOpenResume, onReplayBoot }: SpiderNavbarProps) 
               <a
                 key={link.href}
                 href={link.href}
-                className={`whitespace-nowrap rounded-sm px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue ${
+                className={`whitespace-nowrap rounded-sm px-2.5 xl:px-2 py-1.5 font-mono text-[11px] uppercase tracking-wider transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-electric-blue ${
                   isArcade
                     ? 'text-comic-yellow hover:bg-comic-yellow/10'
                     : 'text-ink-secondary hover:bg-white/5 hover:text-ink-primary'

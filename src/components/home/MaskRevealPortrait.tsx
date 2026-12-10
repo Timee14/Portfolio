@@ -151,12 +151,19 @@ export function MaskRevealPortrait({
             <div className="absolute inset-0 flex items-center justify-center">
               {portraitSrc && !portraitImgFailed ? (
                 <div className="relative h-full w-full">
-                  <img
-                    src={portraitSrc}
-                    alt={`${DEVELOPER_PROFILE.name} unmasked in Spider-Man suit`}
-                    onError={() => setPortraitImgFailed(true)}
-                    className="h-full w-full object-cover object-top"
-                  />
+                  <picture>
+                    <source srcSet={portraitSrc.replace(/\.png$/i, '.webp')} type="image/webp" />
+                    <img
+                      src={portraitSrc}
+                      alt={`${DEVELOPER_PROFILE.name} unmasked in Spider-Man suit`}
+                      width={600}
+                      height={750}
+                      decoding="async"
+                      loading="lazy"
+                      onError={() => setPortraitImgFailed(true)}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </picture>
                   <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 shadow-[inset_0_0_24px_rgba(3,18,30,0.65)]"
@@ -357,12 +364,19 @@ export function MaskRevealPortrait({
             >
               {maskedSrc && !maskedImgFailed ? (
                 <div className="relative h-full w-full">
-                  <img
-                    src={maskedSrc}
-                    alt="Masked Spider-Man portrait"
-                    onError={() => setMaskedImgFailed(true)}
-                    className="h-full w-full object-cover object-top"
-                  />
+                  <picture>
+                    <source srcSet={maskedSrc.replace(/\.png$/i, '.webp')} type="image/webp" />
+                    <img
+                      src={maskedSrc}
+                      alt="Masked Spider-Man portrait"
+                      width={600}
+                      height={750}
+                      decoding="async"
+                      fetchPriority="high"
+                      onError={() => setMaskedImgFailed(true)}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </picture>
                   {/* Subtle HUD edge vignette so light watercolor edges blend into the dark Stark frame */}
                   <div
                     aria-hidden="true"
