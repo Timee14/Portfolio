@@ -71,6 +71,7 @@ export interface AppDependencies {
  */
 export function createApp(deps: AppDependencies = {}) {
   const app = express();
+  app.set('trust proxy', 1);
 
   // Security, CORS (with HttpOnly cookie credentials), Request IDs, Body Limits, Logging, Rate Limiting
   app.disable('x-powered-by');

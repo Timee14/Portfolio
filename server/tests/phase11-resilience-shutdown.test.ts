@@ -76,12 +76,24 @@ describe('Phase 11 — Database/Redis Failure Resilience & Graceful Shutdown', (
     assert.equal(contactRes.status, 201);
     assert.equal(contactRes.body.data.stored, true);
 
-    // 3. KAREN AI SSE succeeds cleanly despite Redis error
-    const aiRes = await request(app)
-      .post('/api/v1/ai/chat')
-      .send({ question: 'How has Shreyansh used Redis?' });
+    // 3. KAREN AI SSE succeeds cleanly despite Redis & upstream AI service outage
+    const deadAiApp = createApp({
+      leaderboardCacheClient: createFailingRedisLeaderboardClient(),
+      aiCacheGuard: new RedisAiCacheAndQuota(failingAiClient, 3600, 50000, 20),
+      contactRateLimiter: new RedisContactRateLimiter(createFailingRedisContactClient()),
+      aiServiceOptions: { aiServiceUrl: 'http://127.0.0.1:1' },
+    });
+
+    const [profileRes, aiRes, lbOutageRes] = await Promise.all([
+      request(deadAiApp).get('/api/v1/profile'),
+      request(deadAiApp).post('/api/v1/ai/chat').send({ question: 'How has Shreyansh used Redis?' }),
+      request(deadAiApp).get('/api/v1/arcade/leaderboard?limit=5'),
+    ]);
+    assert.equal(profileRes.status, 200);
+    assert.equal(profileRes.body.data.name, 'Shreyansh Gupta');
     assert.equal(aiRes.status, 200);
     assert.match(aiRes.text, /475 ms/);
+    assert.equal(lbOutageRes.status, 200);
   });
 
   test('executes graceful server shutdown closing HTTP listener and disconnecting MongoDB, PG, and Redis', async () => {

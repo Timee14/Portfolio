@@ -1,0 +1,11 @@
+node_modules
+dist
+.git
+.env
+.env.*
+ai-service/.venv
+ai-service/__pycache__
+server/node_modules
+server/dist
+*.log
+docs/screenshots

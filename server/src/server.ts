@@ -36,6 +36,9 @@ export async function startServerWithLifecycle(deps: ServerLifecycleDeps = {}) {
       });
       resolve(srv);
     });
+    // Align reverse-proxy keep-alive & header timeouts to avoid 502 resets
+    srv.keepAliveTimeout = 65000;
+    srv.headersTimeout = 66000;
   });
 
   const gracefulShutdown = async (signal: NodeJS.Signals | 'TEST_SHUTDOWN'): Promise<void> => {

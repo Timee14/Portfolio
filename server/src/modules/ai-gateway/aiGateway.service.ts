@@ -323,11 +323,12 @@ export class AiGatewayService {
       headers['X-Service-Token'] = this.aiServiceSecret;
     }
 
+    const combinedSignal = AbortSignal.any([signal, AbortSignal.timeout(15000)]);
     const upstream = await fetch(`${this.aiServiceUrl}/chat/stream`, {
       method: 'POST',
       headers,
       body: JSON.stringify({ question, history, sessionId }),
-      signal,
+      signal: combinedSignal,
     });
 
     if (!upstream.ok || !upstream.body) {
@@ -518,7 +519,7 @@ export class AiGatewayService {
             temperature: 0.2,
             max_tokens: env.AI_MAX_OUTPUT_TOKENS,
           }),
-          signal,
+          signal: AbortSignal.any([signal, AbortSignal.timeout(15000)]),
         });
 
         if (openAiRes.ok) {

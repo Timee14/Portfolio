@@ -20,6 +20,9 @@ export async function connectPostgres(): Promise<PostgresState> {
       max: 10,
       connectionTimeoutMillis: 3000,
       idleTimeoutMillis: 30000,
+      ...(env.DATABASE_URL.includes('sslmode=require')
+        ? { ssl: { rejectUnauthorized: false } }
+        : {}),
     });
     await pool.query('SELECT 1');
     fallbackMode = false;

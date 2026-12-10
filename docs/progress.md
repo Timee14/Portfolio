@@ -150,5 +150,20 @@
 
 ---
 
-## Next Up
-- **Phase 12** (Pending — stopped cleanly before Phase 12 as requested).
+### Phase 12 — Docker, CI/CD and Deployment (Completed)
+- **Containerization & Local Orchestration:**
+  - Multi-stage `Dockerfile` + `docker/nginx.conf` (frontend Nginx gzip/SPA/cache), `server/Dockerfile` (non-root Express API), `ai-service/Dockerfile` (non-root Python 3.12 FastAPI RAG), `.dockerignore` files, `docker-compose.yml` (`postgres`, `mongodb`, `redis`, `ai-service`, `backend`, `frontend` with persistent named volumes & healthchecks), and root `.env.example` (zero real secrets).
+- **CI/CD & Production Hosting Blueprints:**
+  - Added `.github/workflows/ci-cd.yml` (`frontend-ci`, `backend-ci`, `ai-service-ci`, `docker-build-check`, and gated `optional-deploy`).
+  - Added `vercel.json` (Vercel SPA deployment + security headers + immutable asset cache) and `render.yaml` (Docker container hosting blueprint with SSE support & health checks).
+- **Production Hardening & SEO:**
+  - Enabled `app.set('trust proxy', 1)`, HTTP reverse-proxy keep-alive timeouts (`65s`/`66s`), hosted SSL PostgreSQL (`sslmode=require`) handling, and `AbortSignal.timeout(15000)` on upstream AI/OpenAI fetch calls.
+  - Added `public/sitemap.xml`, updated `public/robots.txt`, generated `public/og-image.png` (`1200x630`), and embedded Open Graph, Twitter Card, and verified `Person` Schema.org JSON-LD metadata in `index.html`.
+- **Documentation & Verification:**
+  - Completed comprehensive root `README.md` with screenshots, Mermaid architecture diagram, installation, env table, game controls, API summary, AI workflow, testing, deployment steps, and honest limitations.
+  - Verified outage resilience (portfolio, AI fallback & arcade remain `200 OK` during Redis + Python AI outage) and re-ran full production builds & automated tests.
+
+---
+
+## All Phases Completed (Phases 1–12)
+- Ready for production deployment and resume/interview showcase.
