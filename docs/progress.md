@@ -77,7 +77,25 @@
   - Integration + Game Engine Suite (`tsx --test tests/frontend-api-integration.test.ts tests/spider-arcade.test.ts`): **8/8 PASS**.
   - Live Playwright E2E Verification (`http://localhost:5173/` <-> `http://localhost:4000`, desktop `1440x900` & mobile `390x844`): verified `201`/`200`/`409` score submission flow, leaderboard rendering, zero console/page errors, zero horizontal overflow; screenshot saved at `docs/screenshots/desktop-leaderboard.png`.
 
+### Phase 8 — KAREN AI Assistant using RAG (Completed)
+- **Python AI RAG Microservice (`ai-service/`):**
+  - 6-stage ingestion pipeline (`app/ingest/pipeline.py`) reading strictly from `data/approved/approved_manifest.json` (`public/Shreyansh_Gupta_Resume.pdf` + 5 verified project/profile/skills dossiers, rejecting path traversal & redacting private phone numbers/keys).
+  - Split into 43 overlapping chunks via `langchain_text_splitters.RecursiveCharacterTextSplitter`; generates OpenAI embeddings & upserts into Pinecone when configured while maintaining a verified `data/ingested_chunks.json` BM25 fallback index.
+  - 7-node LangGraph `StateGraph` (`app/graph/karen_graph.py`): `input_validation` -> `question_classification` -> `portfolio_retrieval` (`KarenPortfolioRetriever`) -> `context_preparation` -> `llm_generation` (`ChatOpenAI` or deterministic grounded FAQ synthesis) -> `source_attribution` -> `response_validation`.
+  - FastAPI SSE service (`app/main.py`) exposing `GET /health`, `POST /ingest` (`X-Service-Token` protected), and `POST /chat/stream` with Redis-backed cache + per-minute/daily request & token budget guards (`app/cache/redis_guard.py`).
+- **Express AI Gateway Upgrade (`server/src/modules/ai-gateway/`):**
+  - Implemented `POST /api/v1/ai/chat` streaming Server-Sent Events (`meta`, `sources`, `token`, `done`) with `AbortController` client disconnect propagation, Redis answer caching (`karen:gw:cache:*`), `aiChatRateLimiter` (`20 req/min`), daily token quota cap (`AI_DAILY_TOKEN_QUOTA=50000`), prompt-injection/PII guardrails, optional Python AI service delegation (`AI_SERVICE_URL`), and built-in verified FAQ fallback.
+  - Updated `server/src/docs/openapi.json` and `server/src/docs/spider-os.postman_collection.json`.
+- **Frontend Holographic Suit Assistant (`src/components/ai/KarenAssistantSection.tsx`, `src/services/apiClient.ts`):**
+  - Added K.A.R.E.N. suit console (`#karen-ai`) with SSE streaming tokens, clickable suggested questions, conversation history (`Clear Thread`), clickable verified source citations, Stop Generation button (`AbortController`), error banners, and offline verified FAQ fallback.
+- **Documentation & Verification:**
+  - Added architectural diagram & security specification at `docs/karen-architecture.md` and `ai-service/README.md`.
+  - Python `pytest` (`ai-service/tests/test_karen_rag.py`): **6/6 PASS**.
+  - Express API & AI Gateway Tests (`server/tests/`): **19/19 PASS**.
+  - Frontend Integration & SSE Client Tests (`tests/`): **11/11 PASS**.
+  - Live Playwright E2E Verification (`http://localhost:5173/` -> `http://localhost:4000` -> `http://127.0.0.1:8001`): verified grounded Redis answer (`475 ms`), verified source chips, prompt-injection rejection, out-of-scope refusal, desktop (`1440x900`) & mobile (`390x844`) zero overflow; screenshot saved at `docs/screenshots/desktop-karen.png`.
+
 ---
 
 ## Next Up
-- **Phase 8** (Pending — stopped cleanly before Phase 8 as requested).
+- **Phase 9** — Contact, authentication and security (in progress).

@@ -1,0 +1,395 @@
+{
+  "generated_at": "2026-12-10T13:32:32.470850+00:00",
+  "documents_loaded": 6,
+  "chunks_created": 43,
+  "vector_backend": "local-json-fallback",
+  "chunks": [
+    {
+      "chunk_id": "approved-resume-pdf::chunk-0",
+      "source_id": "approved-resume-pdf",
+      "source_title": "Shreyansh Gupta \u2014 Official Public Resume",
+      "category": "resume",
+      "url": "/Shreyansh_Gupta_Resume.pdf",
+      "chunk_index": 0,
+      "text": "Shreyansh Gupta\n[PRIVATE PHONE REDACTED] | Noida, Uttar Pradesh, India | shreyanshjssaten221@gmail.com | GitHub: github.com/Timee14\nProfessional Summary\nComputer Science and Data Science undergraduate with backend engineering internship experience building\nREST APIs, asynchronous processing systems, media ingestion pipelines, and AI-powered applications. Skilled in\nNode.js, Express.js, Python, PostgreSQL, MongoDB, Redis, Docker, LangChain, LangGraph, and OpenAI API."
+    },
+    {
+      "chunk_id": "approved-resume-pdf::chunk-1",
+      "source_id": "approved-resume-pdf",
+      "source_title": "Shreyansh Gupta \u2014 Official Public Resume",
+      "category": "resume",
+      "url": "/Shreyansh_Gupta_Resume.pdf",
+      "chunk_index": 1,
+      "text": "Strong foundation in distributed systems, event-driven architecture, authentication, system design, and data\nstructures and algorithms.\nEducation\nB.Tech in Computer Science and Engineering (Data Science) 2027\nJSS Academy of Technical Education, Noida | CGPA: 7.89/10 through the third year\nClass XII \u2013 Physics, Chemistry, Mathematics 2022\nLittle Flower House School, Varanasi\nTechnical Skills\nLanguages: C++, Java, JavaScript, Python, SQL"
+    },
+    {
+      "chunk_id": "approved-resume-pdf::chunk-2",
+      "source_id": "approved-resume-pdf",
+      "source_title": "Shreyansh Gupta \u2014 Official Public Resume",
+      "category": "resume",
+      "url": "/Shreyansh_Gupta_Resume.pdf",
+      "chunk_index": 2,
+      "text": "Technical Skills\nLanguages: C++, Java, JavaScript, Python, SQL\nBackend: Node.js, Express.js, REST APIs, Server-Sent Events (SSE)\nAI/LLM: LangChain, LangGraph, OpenAI API, Retrieval-Augmented Generation (RAG), Prompt Engineering\nDatabases and Storage: PostgreSQL, MongoDB, Redis, Pinecone, S3-Compatible Object Storage\nTools: Git, GitHub, Docker, Linux, Postman, OpenAPI, VS Code Copilot, Cursor, Claude Code"
+    },
+    {
+      "chunk_id": "approved-resume-pdf::chunk-3",
+      "source_id": "approved-resume-pdf",
+      "source_title": "Shreyansh Gupta \u2014 Official Public Resume",
+      "category": "resume",
+      "url": "/Shreyansh_Gupta_Resume.pdf",
+      "chunk_index": 3,
+      "text": "Concepts: Data Structures and Algorithms, System Design, Distributed Systems, Microservices, Event-Driven\nArchitecture, Idempotency, SOLID Principles\nExperience\nBackend Engineering Intern January 2025 \u2013 April 2025\nStealth Startup | Remote\nDesigned a fault-tolerant media upload pipeline using pre-signed S3-compatible URLs and resumable chunked\nuploads for files up to 1 GB."
+    },
+    {
+      "chunk_id": "approved-resume-pdf::chunk-4",
+      "source_id": "approved-resume-pdf",
+      "source_title": "Shreyansh Gupta \u2014 Official Public Resume",
+      "category": "resume",
+      "url": "/Shreyansh_Gupta_Resume.pdf",
+      "chunk_index": 4,
+      "text": "uploads for files up to 1 GB.\nAdded automatic retry handling for failed upload chunks, improving reliability during concurrent uploads.\nBuilt asynchronous thumbnail generation and FFmpeg transcoding jobs using background processing and\nobject storage.\nReduced server memory usage by 65% by streaming media directly to object storage instead of buffering files\nin the application process."
+    },
+    {
+      "chunk_id": "approved-resume-pdf::chunk-5",
+      "source_id": "approved-resume-pdf",
+      "source_title": "Shreyansh Gupta \u2014 Official Public Resume",
+      "category": "resume",
+      "url": "/Shreyansh_Gupta_Resume.pdf",
+      "chunk_index": 5,
+      "text": "in the application process.\nImplemented background job queues with exponential backoff and idempotency keys; achieved 99.9% upload\nreliability during high-concurrency testing.\nAdded JWT authentication, schema and metadata validation, and rate limiting across media ingestion APIs.\nDefined REST API contracts, created Swagger/OpenAPI documentation.\nProjects\nEnterprise RAG Knowledge Platform github.com/Timee14/Enterprise-RAG-Knowledge-Platform"
+    },
+    {
+      "chunk_id": "approved-resume-pdf::chunk-6",
+      "source_id": "approved-resume-pdf",
+      "source_title": "Shreyansh Gupta \u2014 Official Public Resume",
+      "category": "resume",
+      "url": "/Shreyansh_Gupta_Resume.pdf",
+      "chunk_index": 6,
+      "text": "Node.js, Express.js, Python, LangChain, OpenAI API, Pinecone, MongoDB, Redis\nBuilt a Retrieval-Augmented Generation platform for semantic search across 100,000+ document chunks\nusing hybrid dense-sparse retrieval and Pinecone vector indexing.\nDeveloped asynchronous ingestion pipelines for chunking, embedding generation, vector indexing, and\nmetadata extraction, processing 500+ pages/min without blocking requests."
+    },
+    {
+      "chunk_id": "approved-resume-pdf::chunk-7",
+      "source_id": "approved-resume-pdf",
+      "source_title": "Shreyansh Gupta \u2014 Official Public Resume",
+      "category": "resume",
+      "url": "/Shreyansh_Gupta_Resume.pdf",
+      "chunk_index": 7,
+      "text": "Cached embeddings and conversation context in Redis, reducing measured P95 latency from approximately\n820 ms to 475 ms during load testing.\nReplaced HTTP polling with SSE for real-time LLM token streaming and achieved time-to-first-token below\n300 ms in application testing.\nArchitected JWT-authenticated, rate-limited APIs with RBAC, idempotent uploads, paginated chat history,\nand tenant-isolated data access for 50+ concurrent sessions."
+    },
+    {
+      "chunk_id": "approved-resume-pdf::chunk-8",
+      "source_id": "approved-resume-pdf",
+      "source_title": "Shreyansh Gupta \u2014 Official Public Resume",
+      "category": "resume",
+      "url": "/Shreyansh_Gupta_Resume.pdf",
+      "chunk_index": 8,
+      "text": "AI Agent Workflow Platform github.com/Timee14/AI-Agent-Workflow-Platform\nNode.js, LangGraph, OpenAI API, PostgreSQL, Redis, Docker\nEngineered a LangGraph-based workflow platform that manages task sequencing and API routing across 2\nexternal services.\nDeveloped persistent workflow memory using PostgreSQL and Redis context caching, reducing repeated LLM\ncalls by 35% through in-session context reuse."
+    },
+    {
+      "chunk_id": "approved-resume-pdf::chunk-9",
+      "source_id": "approved-resume-pdf",
+      "source_title": "Shreyansh Gupta \u2014 Official Public Resume",
+      "category": "resume",
+      "url": "/Shreyansh_Gupta_Resume.pdf",
+      "chunk_index": 9,
+      "text": "calls by 35% through in-session context reuse.\nContainerized microservices with Docker and reduced local environment setup time to under five minutes.\nOrchestrated RAG pipelines with structured JSON output validation, reducing incorrect or unsupported model\nresponses by 50% during domain-specific evaluation.\nAchievements and Certifications\nSolved 500+ Data Structures and Algorithms problems on LeetCode, Codeforces, CodeChef, and\nGeeksforGeeks."
+    },
+    {
+      "chunk_id": "approved-resume-pdf::chunk-10",
+      "source_id": "approved-resume-pdf",
+      "source_title": "Shreyansh Gupta \u2014 Official Public Resume",
+      "category": "resume",
+      "url": "/Shreyansh_Gupta_Resume.pdf",
+      "chunk_index": 10,
+      "text": "GeeksforGeeks.\nQualified for Round 2 of Flipkart GRiD 7.0, a national engineering challenge organized by Flipkart.\nParticipated in HackRx 6.0 on Unstop, a national-level hackathon organized by Bajaj Finserv Health.\nGenerative AI with Large Language Models, Coursera and DeepLearning.AI, 2024."
+    },
+    {
+      "chunk_id": "profile-experience-education::chunk-0",
+      "source_id": "profile-experience-education",
+      "source_title": "Identity, Experience, Education & Achievements",
+      "category": "experience",
+      "url": "#mission-logs",
+      "chunk_index": 0,
+      "text": "# Shreyansh Gupta \u2014 Professional Profile, Internship Experience, Education & Achievements"
+    },
+    {
+      "chunk_id": "profile-experience-education::chunk-1",
+      "source_id": "profile-experience-education",
+      "source_title": "Identity, Experience, Education & Achievements",
+      "category": "experience",
+      "url": "#mission-logs",
+      "chunk_index": 1,
+      "text": "## Overview\n- **Name:** Shreyansh Gupta\n- **Professional Title:** Backend Engineer | Software Developer | AI/ML Developer\n- **Location:** Noida, Uttar Pradesh, India\n- **Public Contact Email:** shreyanshjssaten221@gmail.com\n- **GitHub:** https://github.com/Timee14\n- **Availability:** Open to internships and full-time software engineering opportunities\n- **Primary Interests:** Backend Engineering, Distributed Systems, Generative AI, System Design, and Scalable Applications"
+    },
+    {
+      "chunk_id": "profile-experience-education::chunk-2",
+      "source_id": "profile-experience-education",
+      "source_title": "Identity, Experience, Education & Achievements",
+      "category": "experience",
+      "url": "#mission-logs",
+      "chunk_index": 2,
+      "text": "- **Summary:** Computer Science and Data Science undergraduate with backend engineering internship experience building REST APIs, asynchronous processing systems, media ingestion pipelines, and AI-powered applications. Skilled in Node.js, Express.js, Python, PostgreSQL, MongoDB, Redis, Docker, LangChain, LangGraph, and OpenAI API."
+    },
+    {
+      "chunk_id": "profile-experience-education::chunk-3",
+      "source_id": "profile-experience-education",
+      "source_title": "Identity, Experience, Education & Achievements",
+      "category": "experience",
+      "url": "#mission-logs",
+      "chunk_index": 3,
+      "text": "## Professional Experience"
+    },
+    {
+      "chunk_id": "profile-experience-education::chunk-4",
+      "source_id": "profile-experience-education",
+      "source_title": "Identity, Experience, Education & Achievements",
+      "category": "experience",
+      "url": "#mission-logs",
+      "chunk_index": 4,
+      "text": "### Backend Engineering Intern \u2014 Stealth Startup (Remote | January 2025 \u2013 April 2025)\n- Designed a fault-tolerant media upload pipeline using pre-signed S3-compatible URLs and resumable chunked uploads for files up to 1 GB.\n- Added automatic retry handling for failed upload chunks, improving reliability during concurrent uploads.\n- Built asynchronous thumbnail generation and FFmpeg transcoding jobs using background processing and object storage."
+    },
+    {
+      "chunk_id": "profile-experience-education::chunk-5",
+      "source_id": "profile-experience-education",
+      "source_title": "Identity, Experience, Education & Achievements",
+      "category": "experience",
+      "url": "#mission-logs",
+      "chunk_index": 5,
+      "text": "- Reduced server memory usage by 65% by streaming media directly to object storage instead of buffering files in the application process.\n- Implemented background job queues with exponential backoff and idempotency keys; achieved 99.9% upload reliability during high-concurrency testing.\n- Added JWT authentication, schema and metadata validation, and rate limiting across media ingestion APIs.\n- Defined REST API contracts and created Swagger/OpenAPI documentation."
+    },
+    {
+      "chunk_id": "profile-experience-education::chunk-6",
+      "source_id": "profile-experience-education",
+      "source_title": "Identity, Experience, Education & Achievements",
+      "category": "experience",
+      "url": "#mission-logs",
+      "chunk_index": 6,
+      "text": "- Core Tech Used: Node.js, Express.js, S3-Compatible Object Storage, FFmpeg, JWT, Rate Limiting, OpenAPI / Swagger."
+    },
+    {
+      "chunk_id": "profile-experience-education::chunk-7",
+      "source_id": "profile-experience-education",
+      "source_title": "Identity, Experience, Education & Achievements",
+      "category": "experience",
+      "url": "#mission-logs",
+      "chunk_index": 7,
+      "text": "## Education\n- **B.Tech in Computer Science and Engineering (Data Science)** \u2014 JSS Academy of Technical Education, Noida (Graduation Year: 2027, CGPA: 7.89/10 through the third year, Specialization: Data Science).\n- **Class XII (Physics, Chemistry, Mathematics)** \u2014 Little Flower House School, Varanasi (2022)."
+    },
+    {
+      "chunk_id": "profile-experience-education::chunk-8",
+      "source_id": "profile-experience-education",
+      "source_title": "Identity, Experience, Education & Achievements",
+      "category": "experience",
+      "url": "#mission-logs",
+      "chunk_index": 8,
+      "text": "## Verified Achievements & Certifications\n- Solved 500+ Data Structures and Algorithms problems across LeetCode, Codeforces, CodeChef, and GeeksforGeeks (primarily using C++ and Java).\n- Qualified for Round 2 \u2014 Flipkart GRiD 7.0 (National Engineering Challenge).\n- Participated in HackRx 6.0 on Unstop (Bajaj Finserv Health).\n- Certification: Generative AI with Large Language Models (Coursera and DeepLearning.AI, 2024)."
+    },
+    {
+      "chunk_id": "profile-experience-education::chunk-9",
+      "source_id": "profile-experience-education",
+      "source_title": "Identity, Experience, Education & Achievements",
+      "category": "experience",
+      "url": "#mission-logs",
+      "chunk_index": 9,
+      "text": "## Social Profile Notes\n- LinkedIn and LeetCode direct handle URLs are not embedded in the supplied resume text and are therefore not claimed."
+    },
+    {
+      "chunk_id": "projects-enterprise-rag::chunk-0",
+      "source_id": "projects-enterprise-rag",
+      "source_title": "Enterprise RAG Knowledge Platform Case Study",
+      "category": "projects",
+      "url": "https://github.com/Timee14/Enterprise-RAG-Knowledge-Platform",
+      "chunk_index": 0,
+      "text": "# Project: Enterprise RAG Knowledge Platform\n\n- **Category:** AI Systems & Distributed Backend\n- **GitHub Repository:** https://github.com/Timee14/Enterprise-RAG-Knowledge-Platform\n- **Live Demo:** https://enterprise-rag-knowledge-platform.vercel.app\n- **Tech Stack:** Node.js, Express.js, Python, LangChain, OpenAI API, Pinecone, MongoDB, Redis, Server-Sent Events (SSE)"
+    },
+    {
+      "chunk_id": "projects-enterprise-rag::chunk-1",
+      "source_id": "projects-enterprise-rag",
+      "source_title": "Enterprise RAG Knowledge Platform Case Study",
+      "category": "projects",
+      "url": "https://github.com/Timee14/Enterprise-RAG-Knowledge-Platform",
+      "chunk_index": 1,
+      "text": "## Problem Statement\nEnterprise teams working with large document corpora face slow query latencies, blocking file ingestion bottlenecks, polling overhead during LLM generation, and strict multi-tenant access isolation requirements."
+    },
+    {
+      "chunk_id": "projects-enterprise-rag::chunk-2",
+      "source_id": "projects-enterprise-rag",
+      "source_title": "Enterprise RAG Knowledge Platform Case Study",
+      "category": "projects",
+      "url": "https://github.com/Timee14/Enterprise-RAG-Knowledge-Platform",
+      "chunk_index": 2,
+      "text": "## Technical Solution\nBuilt an asynchronous Retrieval-Augmented Generation platform combining Node.js/Express.js APIs with Python/LangChain ingestion workers, Pinecone hybrid dense-sparse vector indexing, Redis embedding and conversation context caching, MongoDB tenant metadata storage, and Server-Sent Events (SSE) token streaming."
+    },
+    {
+      "chunk_id": "projects-enterprise-rag::chunk-3",
+      "source_id": "projects-enterprise-rag",
+      "source_title": "Enterprise RAG Knowledge Platform Case Study",
+      "category": "projects",
+      "url": "https://github.com/Timee14/Enterprise-RAG-Knowledge-Platform",
+      "chunk_index": 3,
+      "text": "## Key Engineering Highlights & Redis Usage\n- **Pinecone Vector Search:** Hybrid dense-sparse semantic search across 100,000+ document chunks.\n- **Asynchronous Ingestion:** Non-blocking pipeline for chunking, embedding generation, vector indexing, and metadata extraction sustaining 500+ pages/min ingestion throughput."
+    },
+    {
+      "chunk_id": "projects-enterprise-rag::chunk-4",
+      "source_id": "projects-enterprise-rag",
+      "source_title": "Enterprise RAG Knowledge Platform Case Study",
+      "category": "projects",
+      "url": "https://github.com/Timee14/Enterprise-RAG-Knowledge-Platform",
+      "chunk_index": 4,
+      "text": "- **Redis Caching:** Used Redis to cache embeddings and multi-turn conversation context, reducing measured P95 latency from ~820 ms to 475 ms during load testing.\n- **SSE Token Streaming:** Replaced HTTP polling with real-time Server-Sent Events (SSE) token streaming, achieving time-to-first-token (TTFT) below 300 ms in application testing."
+    },
+    {
+      "chunk_id": "projects-enterprise-rag::chunk-5",
+      "source_id": "projects-enterprise-rag",
+      "source_title": "Enterprise RAG Knowledge Platform Case Study",
+      "category": "projects",
+      "url": "https://github.com/Timee14/Enterprise-RAG-Knowledge-Platform",
+      "chunk_index": 5,
+      "text": "- **Security & Multi-Tenancy:** JWT-authenticated, rate-limited APIs with RBAC, idempotent uploads, paginated chat history, and tenant-isolated access for 50+ concurrent sessions."
+    },
+    {
+      "chunk_id": "projects-ai-agent-workflow::chunk-0",
+      "source_id": "projects-ai-agent-workflow",
+      "source_title": "AI Agent Workflow Platform Case Study",
+      "category": "projects",
+      "url": "https://github.com/Timee14/AI-Agent-Workflow-Platform",
+      "chunk_index": 0,
+      "text": "# Project: AI Agent Workflow Platform\n\n- **Category:** Agentic AI & Microservices\n- **GitHub Repository:** https://github.com/Timee14/AI-Agent-Workflow-Platform\n- **Live Demo:** Not deployed separately\n- **Tech Stack:** Node.js, LangGraph, OpenAI API, PostgreSQL, Redis, Docker"
+    },
+    {
+      "chunk_id": "projects-ai-agent-workflow::chunk-1",
+      "source_id": "projects-ai-agent-workflow",
+      "source_title": "AI Agent Workflow Platform Case Study",
+      "category": "projects",
+      "url": "https://github.com/Timee14/AI-Agent-Workflow-Platform",
+      "chunk_index": 1,
+      "text": "## Problem Statement\nMulti-step AI workflows frequently suffer from redundant LLM calls without session state, brittle routing across external APIs, inconsistent unstructured outputs, and slow local developer onboarding."
+    },
+    {
+      "chunk_id": "projects-ai-agent-workflow::chunk-2",
+      "source_id": "projects-ai-agent-workflow",
+      "source_title": "AI Agent Workflow Platform Case Study",
+      "category": "projects",
+      "url": "https://github.com/Timee14/AI-Agent-Workflow-Platform",
+      "chunk_index": 2,
+      "text": "## Technical Solution\nEngineered a containerized LangGraph workflow platform in Node.js with persistent PostgreSQL workflow memory, Redis in-session context caching, structured JSON output validation across RAG pipelines, and Dockerized microservice orchestration."
+    },
+    {
+      "chunk_id": "projects-ai-agent-workflow::chunk-3",
+      "source_id": "projects-ai-agent-workflow",
+      "source_title": "AI Agent Workflow Platform Case Study",
+      "category": "projects",
+      "url": "https://github.com/Timee14/AI-Agent-Workflow-Platform",
+      "chunk_index": 3,
+      "text": "## Key Engineering Highlights & Redis / LangGraph Usage\n- **LangGraph State-Machine Orchestration:** Manages multi-step task sequencing and external API routing across 2 external services.\n- **PostgreSQL + Redis Session Memory:** Combines persistent PostgreSQL workflow memory with Redis in-session context reuse, reducing repeated LLM calls by 35%."
+    },
+    {
+      "chunk_id": "projects-ai-agent-workflow::chunk-4",
+      "source_id": "projects-ai-agent-workflow",
+      "source_title": "AI Agent Workflow Platform Case Study",
+      "category": "projects",
+      "url": "https://github.com/Timee14/AI-Agent-Workflow-Platform",
+      "chunk_index": 4,
+      "text": "- **Structured JSON Validation:** Enforced structured JSON schema checks across RAG outputs, reducing incorrect or unsupported model responses by 50%.\n- **Containerized Developer Setup:** Standardized Docker Compose configuration across Node.js, PostgreSQL, and Redis, reducing local setup time to under 5 minutes."
+    },
+    {
+      "chunk_id": "projects-hiresense-attendance::chunk-0",
+      "source_id": "projects-hiresense-attendance",
+      "source_title": "HireSense AI & Attendance Tracker API",
+      "category": "projects",
+      "url": "https://github.com/Timee14",
+      "chunk_index": 0,
+      "text": "# Projects: HireSense AI & Attendance Tracker API"
+    },
+    {
+      "chunk_id": "projects-hiresense-attendance::chunk-1",
+      "source_id": "projects-hiresense-attendance",
+      "source_title": "HireSense AI & Attendance Tracker API",
+      "category": "projects",
+      "url": "https://github.com/Timee14",
+      "chunk_index": 1,
+      "text": "## HireSense AI\n- **Category:** Applied NLP & LLM Systems\n- **GitHub Repository:** https://github.com/Timee14/HireSense-Ai\n- **Live Demo:** https://hire-sense-ai-nine.vercel.app\n- **Tech Stack:** Python, NLP, LLMs, OpenAI API, Semantic Matching"
+    },
+    {
+      "chunk_id": "projects-hiresense-attendance::chunk-2",
+      "source_id": "projects-hiresense-attendance",
+      "source_title": "HireSense AI & Attendance Tracker API",
+      "category": "projects",
+      "url": "https://github.com/Timee14",
+      "chunk_index": 2,
+      "text": "- **Tech Stack:** Python, NLP, LLMs, OpenAI API, Semantic Matching\n- **Summary:** AI-powered resume screening platform using NLP, LLMs, semantic matching, technical skill extraction, and candidate scoring to analyze resumes against job descriptions and highlight skill gaps. No standalone load-test benchmarks are published in repository metadata."
+    },
+    {
+      "chunk_id": "projects-hiresense-attendance::chunk-3",
+      "source_id": "projects-hiresense-attendance",
+      "source_title": "HireSense AI & Attendance Tracker API",
+      "category": "projects",
+      "url": "https://github.com/Timee14",
+      "chunk_index": 3,
+      "text": "## Attendance Tracker API\n- **Category:** Backend & Data Modeling\n- **GitHub Repository:** https://github.com/Timee14/Attendance-Tracker-Api\n- **Live Demo:** None published\n- **Tech Stack:** Python, FastAPI, MongoDB, REST APIs\n- **Summary:** Python FastAPI and MongoDB REST API implementing employee attendance check-in/out tracking, structured correction workflows with immutable audit history, and MongoDB aggregation pipelines for workforce analytics."
+    },
+    {
+      "chunk_id": "skills-architecture::chunk-0",
+      "source_id": "skills-architecture",
+      "source_title": "Technical Skills & System Architecture Matrix",
+      "category": "skills",
+      "url": "#spider-arsenal",
+      "chunk_index": 0,
+      "text": "# Technical Skills & System Architecture Matrix"
+    },
+    {
+      "chunk_id": "skills-architecture::chunk-1",
+      "source_id": "skills-architecture",
+      "source_title": "Technical Skills & System Architecture Matrix",
+      "category": "skills",
+      "url": "#spider-arsenal",
+      "chunk_index": 1,
+      "text": "## Programming Languages\n- **C++ / Java:** Competitive programming and 500+ DSA problems solved.\n- **JavaScript / TypeScript:** Node.js, Express.js APIs, React + TypeScript full-stack applications (used during Backend Engineering Internship).\n- **Python:** Document ingestion workers, FastAPI backend services, LangChain/LangGraph RAG pipelines, and NLP matching.\n- **SQL:** Relational schema design, transactional workflows, and persistent state management."
+    },
+    {
+      "chunk_id": "skills-architecture::chunk-2",
+      "source_id": "skills-architecture",
+      "source_title": "Technical Skills & System Architecture Matrix",
+      "category": "skills",
+      "url": "#spider-arsenal",
+      "chunk_index": 2,
+      "text": "## Backend Engineering\n- **Node.js & Express.js:** Modular monoliths, REST APIs, JWT/RBAC auth, schema validation, rate limiting, and S3 pre-signed streaming uploads.\n- **FastAPI:** Python async web services and data APIs.\n- **Server-Sent Events (SSE):** Real-time token streaming for AI interfaces."
+    },
+    {
+      "chunk_id": "skills-architecture::chunk-3",
+      "source_id": "skills-architecture",
+      "source_title": "Technical Skills & System Architecture Matrix",
+      "category": "skills",
+      "url": "#spider-arsenal",
+      "chunk_index": 3,
+      "text": "## Artificial Intelligence & Generative AI\n- **LangChain & LangGraph:** Chunking, hybrid retrieval pipelines, stateful multi-step agent routing, and workflow graphs.\n- **OpenAI API & RAG:** Embeddings, streaming chat completions, prompt engineering, and structured JSON output validation."
+    },
+    {
+      "chunk_id": "skills-architecture::chunk-4",
+      "source_id": "skills-architecture",
+      "source_title": "Technical Skills & System Architecture Matrix",
+      "category": "skills",
+      "url": "#spider-arsenal",
+      "chunk_index": 4,
+      "text": "## Databases & Storage\n- **PostgreSQL:** Relational state, persistent workflow memory, transactional integrity.\n- **MongoDB:** Tenant-isolated metadata, chat history, and aggregation pipelines.\n- **Redis:** Embedding caching, in-session context reuse, Sorted Sets leaderboard caching, and scoped rate limiting.\n- **Pinecone:** Hybrid dense-sparse vector indexing across 100,000+ document chunks."
+    },
+    {
+      "chunk_id": "skills-architecture::chunk-5",
+      "source_id": "skills-architecture",
+      "source_title": "Technical Skills & System Architecture Matrix",
+      "category": "skills",
+      "url": "#spider-arsenal",
+      "chunk_index": 5,
+      "text": "- **S3-Compatible Object Storage:** Direct-to-storage resumable multipart uploads up to 1 GB."
+    },
+    {
+      "chunk_id": "skills-architecture::chunk-6",
+      "source_id": "skills-architecture",
+      "source_title": "Technical Skills & System Architecture Matrix",
+      "category": "skills",
+      "url": "#spider-arsenal",
+      "chunk_index": 6,
+      "text": "## Developer Tools & CS Fundamentals\n- **Tools:** Git, GitHub, Docker, Linux, Postman, OpenAPI / Swagger, VS Code Copilot, Cursor, Claude Code.\n- **Fundamentals:** Data Structures & Algorithms (500+), System Design, Distributed Systems, Microservices, Event-Driven Architecture, Idempotency, SOLID Principles."
+    }
+  ]
+}

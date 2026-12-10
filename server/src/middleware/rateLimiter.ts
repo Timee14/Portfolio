@@ -42,3 +42,17 @@ export const arcadeWriteRateLimiter = rateLimit({
     },
   },
 });
+
+export const aiChatRateLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  max: 20,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: {
+    success: false,
+    error: {
+      code: 'AI_RATE_LIMIT_EXCEEDED',
+      message: 'Too many K.A.R.E.N. assistant requests. Please wait a minute before asking again.',
+    },
+  },
+});

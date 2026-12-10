@@ -10,7 +10,9 @@ import { requestLoggerMiddleware } from './middleware/requestLogger.js';
 import {
   AiGatewayController,
   AiGatewayService,
+  RedisAiCacheAndQuota,
   createAiGatewayRouter,
+  type AiGatewayServiceOptions,
 } from './modules/ai-gateway/aiGateway.module.js';
 import {
   RedisLeaderboardCache,
@@ -44,6 +46,8 @@ export interface AppDependencies {
   portfolioRepository?: IPortfolioRepository;
   arcadeRepository?: IArcadeRepository;
   leaderboardCacheClient?: RedisSortedSetClient | null;
+  aiCacheGuard?: RedisAiCacheAndQuota;
+  aiServiceOptions?: AiGatewayServiceOptions;
 }
 
 /**
@@ -87,7 +91,11 @@ export function createApp(deps: AppDependencies = {}) {
 
   const authService = new AuthService();
 
-  const aiGatewayService = new AiGatewayService(portfolioService);
+  const aiGatewayService = new AiGatewayService(
+    portfolioService,
+    deps.aiCacheGuard,
+    deps.aiServiceOptions,
+  );
   const aiGatewayController = new AiGatewayController(aiGatewayService);
 
   // Versioned API Routes

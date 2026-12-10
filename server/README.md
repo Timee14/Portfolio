@@ -7,7 +7,7 @@ Production-oriented Node.js + Express.js + TypeScript modular monolith for Shrey
 - `src/modules/portfolio/` — `GET /api/v1/profile`, `/projects`, `/projects/:slug`, `/skills`, `/experience`, `/education`, `/achievements`
 - `src/modules/monitoring/` — `GET /api/v1/health` (MongoDB, PostgreSQL & Redis dependency + process telemetry)
 - `src/modules/contact/` — `POST /api/v1/contact/signals` (Zod-validated + rate-limited)
-- `src/modules/ai-gateway/` — `GET /api/v1/ai/status`, `POST /api/v1/ai/query`
+- `src/modules/ai-gateway/` — `GET /api/v1/ai/status`, `POST /api/v1/ai/query`, and `POST /api/v1/ai/chat` (SSE streaming K.A.R.E.N. RAG assistant with Redis caching, prompt-injection/PII guardrails, token quotas, optional Python `AI_SERVICE_URL` proxy, and offline verified FAQ fallback)
 - `src/modules/arcade/` — Anonymous sessions (`POST /api/v1/arcade/sessions`, `GET /api/v1/arcade/sessions/:id`), idempotent/transactional score submission (`POST /api/v1/arcade/scores`), and Redis Sorted Set leaderboard with PostgreSQL recovery (`GET /api/v1/arcade/leaderboard`)
 - `src/modules/auth/` — `GET /api/v1/auth/status` & Bearer token middleware scaffold
 

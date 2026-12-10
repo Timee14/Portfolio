@@ -45,6 +45,18 @@ export class UnprocessableEntityError extends AppError {
   }
 }
 
+export class TooManyRequestsError extends AppError {
+  constructor(code: string, message: string, details?: unknown) {
+    super(429, code, message, details);
+  }
+}
+
+export class GuardrailError extends AppError {
+  constructor(code: string, message: string, details?: unknown) {
+    super(400, code, message, details);
+  }
+}
+
 export function notFoundHandler(req: Request, _res: Response, next: NextFunction): void {
   next(new NotFoundError(`Route not found: ${req.method} ${req.originalUrl}`));
 }

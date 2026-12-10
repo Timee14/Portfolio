@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "description": "Explicitly approved public portfolio documents eligible for KAREN RAG ingestion. Private credentials, personal phone numbers, environment files, and non-public directories are excluded.",
+  "documents": [
+    {
+      "id": "approved-resume-pdf",
+      "path": "../../../public/Shreyansh_Gupta_Resume.pdf",
+      "type": "pdf",
+      "title": "Shreyansh Gupta — Official Public Resume",
+      "url": "/Shreyansh_Gupta_Resume.pdf",
+      "category": "resume"
+    },
+    {
+      "id": "profile-experience-education",
+      "path": "profile-experience-education.md",
+      "type": "markdown",
+      "title": "Identity, Experience, Education & Achievements",
+      "url": "#mission-logs",
+      "category": "experience"
+    },
+    {
+      "id": "projects-enterprise-rag",
+      "path": "projects-enterprise-rag.md",
+      "type": "markdown",
+      "title": "Enterprise RAG Knowledge Platform Case Study",
+      "url": "https://github.com/Timee14/Enterprise-RAG-Knowledge-Platform",
+      "category": "projects"
+    },
+    {
+      "id": "projects-ai-agent-workflow",
+      "path": "projects-ai-agent-workflow.md",
+      "type": "markdown",
+      "title": "AI Agent Workflow Platform Case Study",
+      "url": "https://github.com/Timee14/AI-Agent-Workflow-Platform",
+      "category": "projects"
+    },
+    {
+      "id": "projects-hiresense-attendance",
+      "path": "projects-hiresense-attendance.md",
+      "type": "markdown",
+      "title": "HireSense AI & Attendance Tracker API",
+      "url": "https://github.com/Timee14",
+      "category": "projects"
+    },
+    {
+      "id": "skills-architecture",
+      "path": "skills-architecture.md",
+      "type": "markdown",
+      "title": "Technical Skills & System Architecture Matrix",
+      "url": "#spider-arsenal",
+      "category": "skills"
+    }
+  ]
+}

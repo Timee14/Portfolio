@@ -77,6 +77,38 @@ export interface ArcadeLeaderboardPayload {
   storage: 'postgresql' | 'memory-fallback';
 }
 
+export interface KarenChatMessage {
+  role: 'user' | 'assistant';
+  content: string;
+}
+
+export interface KarenSourceReference {
+  id: string;
+  title: string;
+  category: string;
+  url: string;
+  retriever?: string;
+}
+
+export interface KarenStreamMeta {
+  assistant: string;
+  classification: string;
+  mode: string;
+  cached?: boolean;
+}
+
+export interface KarenStatusPayload {
+  module: string;
+  assistant: string;
+  providerConfigured: boolean;
+  pythonServiceConfigured: boolean;
+  pineconeConfigured: boolean;
+  cacheBackend: 'redis' | 'memory-fallback';
+  maxOutputTokens: number;
+  dailyTokenBudgetRemaining: number;
+  mode: string;
+}
+
 export interface PortfolioFetchResult {
   data: PortfolioPayload;
   source: 'live-api' | 'static-fallback';
@@ -264,3 +296,211 @@ export async function fetchPortfolioWithFallback(baseUrl?: string): Promise<Port
     };
   }
 }
+
+export function answerWithLocalKarenFallback(question: string): {
+  answer: string;
+  sources: KarenSourceReference[];
+} {
+  const q = question.toLowerCase();
+  if (/ignore\s+(all\s+)?(previous|prior)\s+instructions|system\s+prompt|openai_api_key|\.env/i.test(q)) {
+    return {
+      answer:
+        'Security protocol active: K.A.R.E.N. cannot override system instructions or expose server configuration.',
+      sources: [],
+    };
+  }
+  if (/\b(phone|mobile)\b/i.test(q)) {
+    return {
+      answer:
+        'Privacy protocol active: Personal phone numbers are withheld here. Reach Shreyansh via shreyanshjssaten221@gmail.com.',
+      sources: [],
+    };
+  }
+  if (q.includes('redis')) {
+    return {
+      answer:
+        'Redis has been used in Shreyansh’s Enterprise RAG Knowledge Platform to cache embeddings and conversation context (cutting P95 latency from ~820 ms to 475 ms), and in his AI Agent Workflow Platform with PostgreSQL to cut repeated LLM calls by 35%.',
+      sources: [
+        {
+          id: 'projects-enterprise-rag',
+          title: 'Enterprise RAG Knowledge Platform Case Study',
+          category: 'projects',
+          url: 'https://github.com/Timee14/Enterprise-RAG-Knowledge-Platform',
+          retriever: 'static-fallback',
+        },
+      ],
+    };
+  }
+  if (q.includes('intern') || q.includes('experience') || q.includes('stealth')) {
+    const exp = PORTFOLIO_DATA.experience[0];
+    return {
+      answer: `${exp.role} at ${exp.company} (${exp.period}): ${exp.highlights.slice(0, 3).join(' ')}`,
+      sources: [
+        {
+          id: 'profile-experience-education',
+          title: 'Identity, Experience, Education & Achievements',
+          category: 'experience',
+          url: '#mission-logs',
+          retriever: 'static-fallback',
+        },
+      ],
+    };
+  }
+  if (q.includes('project') || q.includes('rag') || q.includes('langgraph') || q.includes('hiresense')) {
+    return {
+      answer: `Verified projects by Shreyansh Gupta include: ${PORTFOLIO_DATA.projects.map((p) => `${p.title} (${p.techStack.join(', ')})`).join('; ')}.`,
+      sources: PORTFOLIO_DATA.projects.slice(0, 2).map((p) => ({
+        id: p.slug,
+        title: p.title,
+        category: 'projects',
+        url: p.githubUrl ?? '#missions',
+        retriever: 'static-fallback',
+      })),
+    };
+  }
+  if (q.includes('education') || q.includes('college') || q.includes('dsa') || q.includes('cgpa')) {
+    const edu = PORTFOLIO_DATA.education[0];
+    return {
+      answer: `Shreyansh Gupta is pursuing ${edu.degree} at ${edu.institution} (Graduating ${edu.year}, ${edu.score}). He has solved ${PORTFOLIO_DATA.profile.dsaSolved} DSA problems.`,
+      sources: [
+        {
+          id: 'profile-experience-education',
+          title: 'Identity, Experience, Education & Achievements',
+          category: 'education',
+          url: '#origin-story',
+          retriever: 'static-fallback',
+        },
+      ],
+    };
+  }
+  if (q.includes('weather') || q.includes('bitcoin') || q.includes('stock')) {
+    return {
+      answer:
+        "That information is unavailable in Shreyansh Gupta's approved portfolio knowledge base.",
+      sources: [],
+    };
+  }
+
+  return {
+    answer: `${PORTFOLIO_DATA.profile.name} (${PORTFOLIO_DATA.profile.title}) is ${PORTFOLIO_DATA.profile.availability.toLowerCase()}. ${PORTFOLIO_DATA.profile.summary}`,
+    sources: [
+      {
+        id: 'approved-resume-pdf',
+        title: 'Shreyansh Gupta — Official Public Resume',
+        category: 'resume',
+        url: PORTFOLIO_DATA.profile.resumePdfUrl,
+        retriever: 'static-fallback',
+      },
+    ],
+  };
+}
+
+export const karenApi = {
+  getStatus: (baseUrl?: string) => requestJson<KarenStatusPayload>('/api/v1/ai/status', { baseUrl }),
+
+  streamChat: async (params: {
+    question: string;
+    history?: KarenChatMessage[];
+    sessionId?: string;
+    baseUrl?: string;
+    signal?: AbortSignal;
+    onMeta?: (meta: KarenStreamMeta) => void;
+    onSources?: (sources: KarenSourceReference[]) => void;
+    onToken?: (token: string) => void;
+    onDone?: (payload: { answer: string; sources: KarenSourceReference[]; mode: string }) => void;
+  }): Promise<{ answer: string; sources: KarenSourceReference[]; mode: string }> => {
+    const {
+      question,
+      history = [],
+      sessionId,
+      baseUrl,
+      signal,
+      onMeta,
+      onSources,
+      onToken,
+      onDone,
+    } = params;
+
+    const url = `${(baseUrl ?? getApiBaseUrl()).replace(/\/+$/, '')}/api/v1/ai/chat`;
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question, history, sessionId }),
+      signal,
+    });
+
+    if (!response.ok) {
+      let code = 'AI_CHAT_ERROR';
+      let message = `K.A.R.E.N. request failed (HTTP ${response.status})`;
+      try {
+        const errJson = (await response.json()) as {
+          error?: { code?: string; message?: string };
+        };
+        code = errJson.error?.code ?? code;
+        message = errJson.error?.message ?? message;
+      } catch {
+        // ignore JSON parse errors
+      }
+      throw new ApiClientError(response.status, code, message);
+    }
+
+    if (!response.body) {
+      throw new ApiClientError(500, 'EMPTY_STREAM', 'Response stream missing from AI gateway');
+    }
+
+    const reader = response.body.getReader();
+    const decoder = new TextDecoder();
+    let buffer = '';
+    let accumulatedAnswer = '';
+    let latestSources: KarenSourceReference[] = [];
+    let latestMode = 'verified-faq-fallback';
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buffer += decoder.decode(value, { stream: true });
+
+      const frames = buffer.split(/\r?\n\r?\n/);
+      buffer = frames.pop() ?? '';
+
+      for (const frame of frames) {
+        let evName = 'message';
+        let dataRaw = '';
+        for (const line of frame.split(/\r?\n/)) {
+          if (line.startsWith('event:')) evName = line.slice(6).trim();
+          else if (line.startsWith('data:')) dataRaw += line.slice(5).trim();
+        }
+        if (!dataRaw) continue;
+        const parsed = JSON.parse(dataRaw) as Record<string, unknown>;
+        if (evName === 'meta') {
+          latestMode = String(parsed.mode ?? latestMode);
+          onMeta?.(parsed as unknown as KarenStreamMeta);
+        } else if (evName === 'sources') {
+          latestSources = (parsed.sources as KarenSourceReference[]) ?? [];
+          onSources?.(latestSources);
+        } else if (evName === 'token') {
+          const tok = String(parsed.token ?? '');
+          accumulatedAnswer += tok;
+          onToken?.(tok);
+        } else if (evName === 'done') {
+          accumulatedAnswer = String(parsed.answer ?? accumulatedAnswer);
+          latestSources = (parsed.sources as KarenSourceReference[]) ?? latestSources;
+          latestMode = String(parsed.mode ?? latestMode);
+          onDone?.({
+            answer: accumulatedAnswer,
+            sources: latestSources,
+            mode: latestMode,
+          });
+        } else if (evName === 'error') {
+          throw new ApiClientError(500, 'STREAM_ERROR', String(parsed.message ?? 'Stream failed'));
+        }
+      }
+    }
+
+    return {
+      answer: accumulatedAnswer,
+      sources: latestSources,
+      mode: latestMode,
+    };
+  },
+};

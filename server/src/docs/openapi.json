@@ -273,6 +273,75 @@
         }
       }
     },
+    "/api/v1/ai/chat": {
+      "post": {
+        "tags": [
+          "AI Gateway"
+        ],
+        "summary": "Stream grounded K.A.R.E.N. RAG responses over Server-Sent Events (SSE) with Redis caching, guardrails, and daily token quotas",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "question"
+                ],
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "minLength": 2,
+                    "maxLength": 500
+                  },
+                  "sessionId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "history": {
+                    "type": "array",
+                    "maxItems": 6,
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "role",
+                        "content"
+                      ],
+                      "properties": {
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "user",
+                            "assistant"
+                          ]
+                        },
+                        "content": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 800
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "SSE stream emitting meta, sources, token, and done events"
+          },
+          "400": {
+            "description": "Validation or guardrail rejection (prompt injection / PII block)"
+          },
+          "429": {
+            "description": "Rate limit or daily token quota exceeded"
+          }
+        }
+      }
+    },
     "/api/v1/arcade/status": {
       "get": {
         "tags": [

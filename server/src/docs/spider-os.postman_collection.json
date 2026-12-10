@@ -137,6 +137,21 @@
             "url": "{{baseUrl}}/api/v1/ai/query"
           }
         },
+        {
+          "name": "KAREN AI Assistant Chat (SSE)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Accept", "value": "text/event-stream" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"How has Shreyansh used Redis?\",\n  \"history\": [],\n  \"sessionId\": \"postman-demo\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/ai/chat"
+          }
+        },
         { "name": "Auth Module Status", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/auth/status" } }
       ]
     }
