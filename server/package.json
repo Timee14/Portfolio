@@ -11,7 +11,7 @@
     "seed": "tsx src/db/seed.ts",
     "migrate": "tsx src/db/migrate.ts",
     "generate:openapi": "tsx src/docs/generateOpenApi.ts",
-    "test": "tsx --test tests/api.test.ts tests/arcade.test.ts tests/ai-karen.test.ts tests/security-contact-auth.test.ts"
+    "test": "tsx --test tests/api.test.ts tests/arcade.test.ts tests/ai-karen.test.ts tests/security-contact-auth.test.ts tests/telemetry-phase10.test.ts"
   },
   "dependencies": {
     "cors": "^2.8.5",

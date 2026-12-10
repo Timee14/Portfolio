@@ -1,5 +1,6 @@
-:root {
-  /* Core Spider-Verse Midnight Red/Blue Palette */
+:root,
+[data-theme='classic'] {
+  /* Theme 1: Classic Spider-Man (Red & Blue) */
   --sv-bg-void: #0B0A10;
   --sv-bg-hud: #11121C;
   --sv-spider-red: #FF003C;
@@ -9,7 +10,16 @@
   --sv-text-primary: #F5F7FA;
   --sv-text-secondary: #94A3B8;
 
-  /* Derived Surface & Border Tokens */
+  /* RGB Channels for Tailwind opacity utilities */
+  --sv-bg-void-rgb: 11 10 16;
+  --sv-bg-hud-rgb: 17 18 28;
+  --sv-spider-red-rgb: 255 0 60;
+  --sv-electric-blue-rgb: 0 132 255;
+  --sv-holo-cyan-rgb: 0 217 255;
+  --sv-comic-yellow-rgb: 255 204 0;
+  --sv-text-primary-rgb: 245 247 250;
+  --sv-text-secondary-rgb: 148 163 184;
+
   --sv-surface-glass: rgba(17, 18, 28, 0.8);
   --sv-surface-elevated: rgba(20, 22, 34, 0.92);
   --sv-border-subtle: rgba(255, 255, 255, 0.12);
@@ -17,7 +27,96 @@
   --sv-border-red: rgba(255, 0, 60, 0.55);
   --sv-border-blue: rgba(0, 132, 255, 0.45);
   --sv-border-yellow: rgba(255, 204, 0, 0.55);
+}
 
+[data-theme='stark'] {
+  /* Theme 2: Stark HUD (Dark Navy & Cyan) */
+  --sv-bg-void: #050C1A;
+  --sv-bg-hud: #0A192F;
+  --sv-spider-red: #38BDF8;
+  --sv-electric-blue: #0EA5E9;
+  --sv-holo-cyan: #22D3EE;
+  --sv-comic-yellow: #FBBF24;
+  --sv-text-primary: #F0F9FF;
+  --sv-text-secondary: #93C5FD;
+
+  --sv-bg-void-rgb: 5 12 26;
+  --sv-bg-hud-rgb: 10 25 47;
+  --sv-spider-red-rgb: 56 189 248;
+  --sv-electric-blue-rgb: 14 165 233;
+  --sv-holo-cyan-rgb: 34 211 238;
+  --sv-comic-yellow-rgb: 251 191 36;
+  --sv-text-primary-rgb: 240 249 255;
+  --sv-text-secondary-rgb: 147 197 253;
+
+  --sv-surface-glass: rgba(10, 25, 47, 0.84);
+  --sv-surface-elevated: rgba(15, 34, 64, 0.94);
+  --sv-border-subtle: rgba(56, 189, 248, 0.22);
+  --sv-border-strong: rgba(34, 211, 238, 0.52);
+  --sv-border-red: rgba(56, 189, 248, 0.52);
+  --sv-border-blue: rgba(14, 165, 233, 0.48);
+  --sv-border-yellow: rgba(251, 191, 36, 0.55);
+}
+
+[data-theme='symbiote'] {
+  /* Theme 3: Symbiote (Black & Silver) */
+  --sv-bg-void: #050507;
+  --sv-bg-hud: #111116;
+  --sv-spider-red: #E2E8F0;
+  --sv-electric-blue: #94A3B8;
+  --sv-holo-cyan: #F8FAFC;
+  --sv-comic-yellow: #CBD5E1;
+  --sv-text-primary: #F8FAFC;
+  --sv-text-secondary: #A1A1AA;
+
+  --sv-bg-void-rgb: 5 5 7;
+  --sv-bg-hud-rgb: 17 17 22;
+  --sv-spider-red-rgb: 226 232 240;
+  --sv-electric-blue-rgb: 148 163 184;
+  --sv-holo-cyan-rgb: 248 250 252;
+  --sv-comic-yellow-rgb: 203 213 225;
+  --sv-text-primary-rgb: 248 250 252;
+  --sv-text-secondary-rgb: 161 161 170;
+
+  --sv-surface-glass: rgba(17, 17, 22, 0.88);
+  --sv-surface-elevated: rgba(24, 24, 31, 0.95);
+  --sv-border-subtle: rgba(248, 250, 252, 0.16);
+  --sv-border-strong: rgba(226, 232, 240, 0.45);
+  --sv-border-red: rgba(226, 232, 240, 0.5);
+  --sv-border-blue: rgba(148, 163, 184, 0.45);
+  --sv-border-yellow: rgba(203, 213, 225, 0.5);
+}
+
+[data-theme='spiderverse'] {
+  /* Theme 4: Spider-Verse (Purple, Pink & Electric Blue) */
+  --sv-bg-void: #0D0718;
+  --sv-bg-hud: #170F2B;
+  --sv-spider-red: #FF2A85;
+  --sv-electric-blue: #3B82F6;
+  --sv-holo-cyan: #C084FC;
+  --sv-comic-yellow: #FDE047;
+  --sv-text-primary: #FAF5FF;
+  --sv-text-secondary: #C4B5FD;
+
+  --sv-bg-void-rgb: 13 7 24;
+  --sv-bg-hud-rgb: 23 15 43;
+  --sv-spider-red-rgb: 255 42 133;
+  --sv-electric-blue-rgb: 59 130 246;
+  --sv-holo-cyan-rgb: 192 132 252;
+  --sv-comic-yellow-rgb: 253 224 71;
+  --sv-text-primary-rgb: 250 245 255;
+  --sv-text-secondary-rgb: 196 181 253;
+
+  --sv-surface-glass: rgba(23, 15, 43, 0.84);
+  --sv-surface-elevated: rgba(33, 21, 61, 0.94);
+  --sv-border-subtle: rgba(192, 132, 252, 0.2);
+  --sv-border-strong: rgba(255, 42, 133, 0.5);
+  --sv-border-red: rgba(255, 42, 133, 0.58);
+  --sv-border-blue: rgba(59, 130, 246, 0.52);
+  --sv-border-yellow: rgba(253, 224, 71, 0.55);
+}
+
+:root {
   /* Typography */
   --sv-font-comic: 'Bangers', 'Anton', sans-serif;
   --sv-font-display: 'Anton', 'Bangers', sans-serif;

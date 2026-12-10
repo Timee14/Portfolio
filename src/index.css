@@ -80,6 +80,27 @@
     -webkit-text-stroke: 1px rgba(5, 8, 16, 0.9);
     paint-order: stroke fill;
   }
+
+  /* Phase 10 SVG Web-Line Draw & Comic Transition Animations */
+  .spider-web-draw {
+    stroke-dasharray: 280;
+    stroke-dashoffset: 280;
+    animation: spider-web-stroke 2.8s ease-out forwards;
+  }
+
+  .comic-panel-enter {
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  }
+}
+
+@keyframes spider-web-stroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+[data-pro-mode='true'] .decorative-fx {
+  display: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

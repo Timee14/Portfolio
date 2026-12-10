@@ -201,6 +201,19 @@
         }
       }
     },
+    "/api/v1/telemetry/public": {
+      "get": {
+        "tags": [
+          "Monitoring"
+        ],
+        "summary": "Public runtime telemetry summary (measured API latency, request counts, error rate, uptime, dependency status)",
+        "responses": {
+          "200": {
+            "description": "Genuine measured runtime telemetry without sensitive operational internals"
+          }
+        }
+      }
+    },
     "/api/v1/contact": {
       "post": {
         "tags": [
@@ -804,6 +817,30 @@
           },
           "404": {
             "description": "Not found"
+          }
+        }
+      }
+    },
+    "/api/v1/admin/telemetry": {
+      "get": {
+        "tags": [
+          "Admin"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Detailed per-route operational metrics & process telemetry (Admin RBAC required)",
+        "responses": {
+          "200": {
+            "description": "Detailed per-route metrics and heap/RSS process info"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
           }
         }
       }

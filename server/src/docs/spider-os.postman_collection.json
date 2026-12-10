@@ -172,6 +172,21 @@
             "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
             "url": "{{baseUrl}}/api/v1/admin/messages"
           }
+        },
+        {
+          "name": "Public Suit Telemetry Summary",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/telemetry/public"
+          }
+        },
+        {
+          "name": "Admin Detailed Suit Telemetry (RBAC)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/telemetry"
+          }
         }
       ]
     }

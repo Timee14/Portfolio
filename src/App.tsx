@@ -21,7 +21,12 @@ import { SpiderArcadeSection } from './components/arcade/SpiderArcadeSection';
 import { KarenAssistantSection } from './components/ai/KarenAssistantSection';
 import { WebSignalSection } from './components/contact/WebSignalSection';
 import { AdminDashboardModal } from './components/admin/AdminDashboardModal';
+import { SpiderControlDock } from './components/interactive/SpiderControlDock';
+import { SpiderTerminalPanel } from './components/interactive/SpiderTerminalPanel';
+import { SuitTelemetryPanel } from './components/interactive/SuitTelemetryPanel';
+import { WebSwingTopButton } from './components/interactive/WebSwingTopButton';
 import { usePortfolioData } from './hooks/usePortfolioData';
+import { useSpiderPreferences } from './hooks/useSpiderPreferences';
 
 export function App() {
   const [bootActive, setBootActive] = useState(true);
@@ -30,6 +35,8 @@ export function App() {
   const [activeProjectSlug, setActiveProjectSlug] = useState<string | null>(null);
 
   const { data, isLoading, source, health, errorMessage, refresh } = usePortfolioData();
+  const { theme, setTheme, proMode, toggleProMode, soundEnabled, toggleSound } =
+    useSpiderPreferences();
 
   const handleBootComplete = useCallback(() => {
     setBootActive(false);
@@ -45,16 +52,27 @@ export function App() {
       : null;
 
   return (
-    <div className="relative min-h-screen bg-void text-ink-primary">
+    <div className="relative min-h-screen bg-void text-ink-primary transition-colors duration-300">
       <TechGridBackground />
-      <CitySkylineBackdrop />
-      <ScanLineOverlay mode="global" />
+      {!proMode && <CitySkylineBackdrop />}
+      {!proMode && <ScanLineOverlay mode="global" />}
 
-      <SuitBootSequence isVisible={bootActive} onComplete={handleBootComplete} />
+      {!proMode && (
+        <SuitBootSequence isVisible={bootActive} onComplete={handleBootComplete} />
+      )}
 
       <SpiderNavbar
         onOpenResume={() => setResumeOpen(true)}
         onReplayBoot={handleReplayBoot}
+      />
+
+      <SpiderControlDock
+        theme={theme}
+        onSelectTheme={setTheme}
+        proMode={proMode}
+        onToggleProMode={toggleProMode}
+        soundEnabled={soundEnabled}
+        onToggleSound={toggleSound}
       />
 
       <main>
@@ -83,15 +101,25 @@ export function App() {
 
         <ClassifiedDossierSection profile={data.profile} />
 
-        <SpiderArcadeSection />
+        {!proMode && <SpiderArcadeSection />}
 
         <KarenAssistantSection />
+
+        <SpiderTerminalPanel
+          portfolio={data}
+          soundEnabled={soundEnabled}
+          onOpenResume={() => setResumeOpen(true)}
+        />
+
+        <SuitTelemetryPanel onOpenAdmin={() => setAdminOpen(true)} />
 
         <WebSignalSection
           profile={data.profile}
           onOpenResume={() => setResumeOpen(true)}
         />
       </main>
+
+      <WebSwingTopButton soundEnabled={soundEnabled} />
 
       {/* HUD Data Source & Resilience Footer */}
       <footer className="relative z-10 border-t border-holo-cyan/20 bg-void/90 py-5">

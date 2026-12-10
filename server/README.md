@@ -5,7 +5,8 @@ Production-oriented Node.js + Express.js + TypeScript modular monolith for Shrey
 ## Modules
 
 - `src/modules/portfolio/` — `GET /api/v1/profile`, `/projects`, `/projects/:slug`, `/skills`, `/experience`, `/education`, `/achievements`
-- `src/modules/monitoring/` — `GET /api/v1/health` (MongoDB, PostgreSQL & Redis dependency + process telemetry)
+- `src/modules/monitoring/` — `GET /api/v1/health` & `GET /api/v1/telemetry/public` (real measured API latency, request counts, error rates, uptime & MongoDB/PostgreSQL/Redis probes)
+- `src/modules/admin/` — RBAC-protected (`admin` role) contact triage (`GET/PATCH/DELETE /api/v1/admin/messages`), project updates (`GET/PATCH /api/v1/admin/projects`), and detailed per-route/process operational telemetry (`GET /api/v1/admin/telemetry`)
 - `src/modules/contact/` — `POST /api/v1/contact` & `/api/v1/contact/signals` (sanitized, honeypot/spam protected, Redis rate-limited, `16 KB` limit, MongoDB storage + optional honest Nodemailer SMTP alerts)
 - `src/modules/ai-gateway/` — `GET /api/v1/ai/status`, `POST /api/v1/ai/query`, and `POST /api/v1/ai/chat` (SSE streaming K.A.R.E.N. RAG assistant with Redis caching, prompt-injection/PII guardrails, token quotas, optional Python `AI_SERVICE_URL` proxy, and offline verified FAQ fallback)
 - `src/modules/arcade/` — Anonymous sessions (`POST /api/v1/arcade/sessions`, `GET /api/v1/arcade/sessions/:id`), idempotent/transactional score submission (`POST /api/v1/arcade/scores`), and Redis Sorted Set leaderboard with PostgreSQL recovery (`GET /api/v1/arcade/leaderboard`)

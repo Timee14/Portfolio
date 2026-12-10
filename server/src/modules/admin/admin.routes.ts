@@ -8,6 +8,7 @@ import {
   type AuthService,
 } from '../auth/auth.module.js';
 import type { ContactService } from '../contact/contact.module.js';
+import type { MonitoringService } from '../monitoring/monitoring.module.js';
 import type { PortfolioService } from '../portfolio/portfolio.service.js';
 
 const messageStatusSchema = z.object({
@@ -36,8 +37,9 @@ export function createAdminRouter(params: {
   authService: AuthService;
   contactService: ContactService;
   portfolioService: PortfolioService;
+  monitoringService?: MonitoringService;
 }): Router {
-  const { authService, contactService, portfolioService } = params;
+  const { authService, contactService, portfolioService, monitoringService } = params;
   const router = Router();
 
   // Strictly protect all /admin/* endpoints with JWT Bearer auth + Admin RBAC
@@ -145,6 +147,29 @@ export function createAdminRouter(params: {
       }
     },
   );
+
+  router.get('/admin/telemetry', async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      if (!monitoringService) {
+        res.status(503).json({
+          success: false,
+          error: { code: 'TELEMETRY_UNAVAILABLE', message: 'Monitoring service not attached' },
+        });
+        return;
+      }
+      const data = await monitoringService.getAdminDetailedTelemetry();
+      res.status(200).json({
+        success: true,
+        data,
+        meta: {
+          requestId: req.requestId,
+          timestamp: new Date().toISOString(),
+        },
+      });
+    } catch (error) {
+      next(error);
+    }
+  });
 
   return router;
 }

@@ -5,14 +5,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        void: '#0B0A10',
-        hud: '#11121C',
-        'spider-red': '#FF003C',
-        'electric-blue': '#0084FF',
-        'holo-cyan': '#00D9FF',
-        'comic-yellow': '#FFCC00',
-        'ink-primary': '#F5F7FA',
-        'ink-secondary': '#94A3B8',
+        void: 'rgb(var(--sv-bg-void-rgb) / <alpha-value>)',
+        hud: 'rgb(var(--sv-bg-hud-rgb) / <alpha-value>)',
+        'spider-red': 'rgb(var(--sv-spider-red-rgb) / <alpha-value>)',
+        'electric-blue': 'rgb(var(--sv-electric-blue-rgb) / <alpha-value>)',
+        'holo-cyan': 'rgb(var(--sv-holo-cyan-rgb) / <alpha-value>)',
+        'comic-yellow': 'rgb(var(--sv-comic-yellow-rgb) / <alpha-value>)',
+        'ink-primary': 'rgb(var(--sv-text-primary-rgb) / <alpha-value>)',
+        'ink-secondary': 'rgb(var(--sv-text-secondary-rgb) / <alpha-value>)',
       },
       fontFamily: {
         comic: ['Bangers', 'Anton', 'sans-serif'],

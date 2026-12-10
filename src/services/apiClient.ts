@@ -198,6 +198,24 @@ export async function requestJson<T>(
   }
 }
 
+export interface PublicTelemetryPayload {
+  measured: true;
+  totalRequests: number;
+  requestsLastMinute: number;
+  avgLatencyMs: number;
+  p95LatencyMs: number;
+  errorRatePct: number;
+  serverErrorRatePct: number;
+  uptimeSeconds: number;
+  detailedMetricsProtected: true;
+  dependencies: HealthSnapshot['dependencies'];
+}
+
+export const telemetryApi = {
+  getPublic: (baseUrl?: string) =>
+    requestJson<PublicTelemetryPayload>('/api/v1/telemetry/public', { baseUrl }),
+};
+
 export const portfolioApi = {
   getProfile: (baseUrl?: string) => requestJson<ProfileData>('/api/v1/profile', { baseUrl }),
   getProjects: (baseUrl?: string) =>

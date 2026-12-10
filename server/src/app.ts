@@ -6,7 +6,7 @@ import { OPENAPI_SPEC } from './docs/openapi.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { apiRateLimiter } from './middleware/rateLimiter.js';
 import { requestIdMiddleware } from './middleware/requestId.js';
-import { requestLoggerMiddleware } from './middleware/requestLogger.js';
+import { createRequestLoggerMiddleware } from './middleware/requestLogger.js';
 import {
   AiGatewayController,
   AiGatewayService,
@@ -43,6 +43,7 @@ import {
   MonitoringService,
   createMonitoringRouter,
 } from './modules/monitoring/monitoring.module.js';
+import { TelemetryTracker } from './modules/monitoring/telemetry.tracker.js';
 import { PortfolioController } from './modules/portfolio/portfolio.controller.js';
 import {
   ResilientPortfolioRepository,
@@ -87,9 +88,11 @@ export function createApp(deps: AppDependencies = {}) {
       exposedHeaders: ['X-Request-Id'],
     }),
   );
+  const telemetryTracker = new TelemetryTracker();
+
   app.use(requestIdMiddleware);
   app.use(express.json({ limit: '64kb' }));
-  app.use(requestLoggerMiddleware);
+  app.use(createRequestLoggerMiddleware(telemetryTracker));
   app.use('/api', apiRateLimiter);
 
   // Dependency Wiring (Modular Monolith + SOLID)
@@ -97,7 +100,7 @@ export function createApp(deps: AppDependencies = {}) {
   const portfolioService = new PortfolioService(portfolioRepository);
   const portfolioController = new PortfolioController(portfolioService);
 
-  const monitoringService = new MonitoringService();
+  const monitoringService = new MonitoringService(telemetryTracker);
   const monitoringController = new MonitoringController(monitoringService);
 
   const arcadeRepository = deps.arcadeRepository ?? new ResilientArcadeRepository();
@@ -131,7 +134,7 @@ export function createApp(deps: AppDependencies = {}) {
   app.use('/api/v1', createAiGatewayRouter(aiGatewayController));
   app.use(
     '/api/v1',
-    createAdminRouter({ authService, contactService, portfolioService }),
+    createAdminRouter({ authService, contactService, portfolioService, monitoringService }),
   );
 
   // OpenAPI JSON Endpoint

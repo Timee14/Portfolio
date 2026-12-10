@@ -13,6 +13,7 @@ Interactive Spider-Man comic book & Stark/Homecoming HUD portfolio built with **
   - `src/components/arcade/` & `src/game/` — Lazy-loaded Phaser 3 rooftop platformer (`SPIDER-MAN: ACROSS THE CODE-VERSE`) adapted from [Timee14/Mario](https://github.com/Timee14/Mario) with web-swing pendulum physics, web projectiles, robotic sentries, Spider-Sense, mobile touch controls, persistent backend leaderboard integration, and `localStorage` fallback high scores.
   - `src/components/ai/KarenAssistantSection.tsx` — K.A.R.E.N. Intelligent Suit Assistant (`#karen-ai`) streaming grounded SSE responses with suggested prompts, conversation context, verified source citations, and `Stop` generation.
   - `src/components/contact/WebSignalSection.tsx` & `src/components/admin/AdminDashboardModal.tsx` — Two-column `FIRE WEB SHOOTER!` contact experience (`#web-signal`) with honest storage/SMTP status feedback plus optional private owner Admin Console (visitors never need accounts).
+  - `src/components/interactive/` — Phase 10 Multiverse 4-theme switcher (`Classic Spider-Man`, `Stark HUD`, `Symbiote`, `Spider-Verse`), Professional Mode toggle, allowlisted Developer Terminal (`#spider-terminal`), live measured Suit Telemetry (`#suit-telemetry`), Web-Swing Back-to-Top, and opt-in Web Audio SFX (muted by default).
 - **Python AI RAG Service (`ai-service/`)**
   - Optional FastAPI + LangChain + LangGraph + Pinecone + Redis microservice (`PORT=8001`) with 6-stage ingestion over approved public docs only (`docs/karen-architecture.md`).
 - **Backend (`server/`)**

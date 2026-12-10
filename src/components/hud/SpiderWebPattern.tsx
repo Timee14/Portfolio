@@ -40,6 +40,7 @@ export function SpiderWebPattern({
               y2={y2}
               stroke={color}
               strokeWidth="1"
+              className="spider-web-draw"
             />
           );
         })}
