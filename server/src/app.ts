@@ -22,12 +22,21 @@ import { ArcadeController, createArcadeRouter } from './modules/arcade/arcade.ro
 import { ResilientArcadeRepository } from './modules/arcade/arcade.repository.js';
 import { ArcadeService } from './modules/arcade/arcade.service.js';
 import type { IArcadeRepository } from './modules/arcade/arcade.types.js';
-import { AuthService, createAuthRouter } from './modules/auth/auth.module.js';
+import { createAdminRouter } from './modules/admin/admin.module.js';
+import {
+  AuthService,
+  RefreshTokenStore,
+  createAuthRouter,
+  type AuthServiceOptions,
+} from './modules/auth/auth.module.js';
 import {
   ContactController,
   ContactService,
-  InMemoryContactRepository,
+  RedisContactRateLimiter,
+  ResilientContactRepository,
   createContactRouter,
+  type EmailSender,
+  type IContactRepository,
 } from './modules/contact/contact.module.js';
 import {
   MonitoringController,
@@ -48,6 +57,11 @@ export interface AppDependencies {
   leaderboardCacheClient?: RedisSortedSetClient | null;
   aiCacheGuard?: RedisAiCacheAndQuota;
   aiServiceOptions?: AiGatewayServiceOptions;
+  contactRepository?: IContactRepository;
+  contactRateLimiter?: RedisContactRateLimiter;
+  emailSender?: EmailSender;
+  refreshTokenStore?: RefreshTokenStore;
+  authOptions?: AuthServiceOptions;
 }
 
 /**
@@ -57,13 +71,19 @@ export interface AppDependencies {
 export function createApp(deps: AppDependencies = {}) {
   const app = express();
 
-  // Security, CORS, Request IDs, Body Parsing, Logging, Rate Limiting
-  app.use(helmet());
+  // Security, CORS (with HttpOnly cookie credentials), Request IDs, Body Limits, Logging, Rate Limiting
+  app.disable('x-powered-by');
+  app.use(
+    helmet({
+      crossOriginResourcePolicy: { policy: 'same-origin' },
+    }),
+  );
   app.use(
     cors({
       origin: env.corsOrigins,
-      methods: ['GET', 'POST', 'OPTIONS'],
-      allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-Id'],
+      credentials: true,
+      methods: ['GET', 'POST', 'PATCH', 'DELETE', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization', 'X-Request-Id', 'Idempotency-Key'],
       exposedHeaders: ['X-Request-Id'],
     }),
   );
@@ -85,11 +105,15 @@ export function createApp(deps: AppDependencies = {}) {
   const arcadeService = new ArcadeService(arcadeRepository, leaderboardCache);
   const arcadeController = new ArcadeController(arcadeService);
 
-  const contactRepository = new InMemoryContactRepository();
-  const contactService = new ContactService(contactRepository);
+  const contactRepository = deps.contactRepository ?? new ResilientContactRepository();
+  const contactService = new ContactService(
+    contactRepository,
+    deps.contactRateLimiter,
+    deps.emailSender,
+  );
   const contactController = new ContactController(contactService);
 
-  const authService = new AuthService();
+  const authService = new AuthService(deps.refreshTokenStore, deps.authOptions);
 
   const aiGatewayService = new AiGatewayService(
     portfolioService,
@@ -105,6 +129,10 @@ export function createApp(deps: AppDependencies = {}) {
   app.use('/api/v1', createContactRouter(contactController));
   app.use('/api/v1', createAuthRouter(authService));
   app.use('/api/v1', createAiGatewayRouter(aiGatewayController));
+  app.use(
+    '/api/v1',
+    createAdminRouter({ authService, contactService, portfolioService }),
+  );
 
   // OpenAPI JSON Endpoint
   app.get('/api/v1/openapi.json', (_req, res) => {

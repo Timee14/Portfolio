@@ -62,13 +62,19 @@ export function notFoundHandler(req: Request, _res: Response, next: NextFunction
 }
 
 export function errorHandler(
-  err: Error,
+  err: Error & { status?: number; statusCode?: number; type?: string },
   req: Request,
   res: Response,
   _next: NextFunction,
 ): void {
-  const statusCode = err instanceof AppError ? err.statusCode : 500;
-  const code = err instanceof AppError ? err.code : 'INTERNAL_SERVER_ERROR';
+  const isTooLarge = err.type === 'entity.too.large' || err.status === 413 || err.statusCode === 413;
+  const statusCode = err instanceof AppError ? err.statusCode : isTooLarge ? 413 : 500;
+  const code =
+    err instanceof AppError
+      ? err.code
+      : isTooLarge
+        ? 'PAYLOAD_TOO_LARGE'
+        : 'INTERNAL_SERVER_ERROR';
   const details = err instanceof AppError ? err.details : undefined;
 
   if (statusCode >= 500) {

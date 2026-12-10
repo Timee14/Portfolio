@@ -20,11 +20,21 @@ export const OPENAPI_SPEC = {
   tags: [
     { name: 'Portfolio', description: 'Verified resume-backed portfolio endpoints' },
     { name: 'Monitoring', description: 'Service & dependency health telemetry' },
-    { name: 'Contact', description: 'Web Signal transmission endpoints' },
-    { name: 'AI Gateway', description: 'Verified context AI query gateway' },
-    { name: 'Arcade', description: 'Phase 6 Spider Arcade status' },
-    { name: 'Auth', description: 'Authentication module status' },
+    { name: 'Contact', description: 'Web Signal transmission endpoints (Redis rate-limited)' },
+    { name: 'AI Gateway', description: 'KAREN RAG & verified context AI gateway' },
+    { name: 'Arcade', description: 'Spider Arcade sessions, scores, and Redis leaderboard' },
+    { name: 'Auth', description: 'JWT + HttpOnly refresh cookie admin authentication' },
+    { name: 'Admin', description: 'RBAC-protected owner endpoints for messages & projects' },
   ],
+  components: {
+    securitySchemes: {
+      bearerAuth: {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+      },
+    },
+  },
   paths: {
     '/api/v1/profile': {
       get: {
@@ -123,6 +133,36 @@ export const OPENAPI_SPEC = {
         responses: {
           '200': { description: 'Service healthy (connected or verified fallback)' },
           '503': { description: 'Dependency degraded' },
+        },
+      },
+    },
+    '/api/v1/contact': {
+      post: {
+        tags: ['Contact'],
+        summary: 'Submit a Web Signal contact message (sanitized, spam-checked, Redis rate-limited)',
+        requestBody: {
+          required: true,
+          content: {
+            'application/json': {
+              schema: {
+                type: 'object',
+                required: ['senderName', 'senderEmail', 'subject', 'message'],
+                properties: {
+                  senderName: { type: 'string', minLength: 2, maxLength: 100 },
+                  senderEmail: { type: 'string', format: 'email' },
+                  subject: { type: 'string', minLength: 3, maxLength: 160 },
+                  message: { type: 'string', minLength: 10, maxLength: 2000 },
+                  website: { type: 'string', description: 'Optional empty honeypot field' },
+                },
+              },
+            },
+          },
+        },
+        responses: {
+          '201': { description: 'Signal stored with honest database & email dispatch status' },
+          '400': { description: 'Validation or spam filter rejection' },
+          '413': { description: 'Request payload exceeds 16 KB limit' },
+          '429': { description: 'Redis contact rate limit exceeded' },
         },
       },
     },
@@ -321,8 +361,91 @@ export const OPENAPI_SPEC = {
     '/api/v1/auth/status': {
       get: {
         tags: ['Auth'],
-        summary: 'Check Auth module status',
+        summary: 'Check Auth module configuration status (public safe metadata only)',
         responses: { '200': { description: 'Auth module status' } },
+      },
+    },
+    '/api/v1/auth/login': {
+      post: {
+        tags: ['Auth'],
+        summary: 'Authenticate admin with scrypt-verified password; issues JWT access token & HttpOnly refresh cookie',
+        responses: {
+          '200': { description: 'Authenticated with accessToken and HttpOnly spider_refresh_token cookie' },
+          '401': { description: 'Invalid credentials' },
+          '429': { description: 'Login rate limit exceeded' },
+          '503': { description: 'Admin auth not configured on server' },
+        },
+      },
+    },
+    '/api/v1/auth/refresh': {
+      post: {
+        tags: ['Auth'],
+        summary: 'Rotate HttpOnly refresh cookie and issue new short-lived JWT access token',
+        responses: {
+          '200': { description: 'New accessToken issued and refresh token rotated' },
+          '401': { description: 'Missing, expired, or revoked refresh cookie' },
+        },
+      },
+    },
+    '/api/v1/auth/logout': {
+      post: {
+        tags: ['Auth'],
+        summary: 'Revoke refresh token in Redis store and clear HttpOnly cookie',
+        responses: { '200': { description: 'Logged out cleanly' } },
+      },
+    },
+    '/api/v1/auth/me': {
+      get: {
+        tags: ['Auth'],
+        security: [{ bearerAuth: [] }],
+        summary: 'Inspect authenticated admin claims',
+        responses: {
+          '200': { description: 'Authenticated admin claims' },
+          '401': { description: 'Unauthorized' },
+          '403': { description: 'Forbidden — admin role required' },
+        },
+      },
+    },
+    '/api/v1/admin/messages': {
+      get: {
+        tags: ['Admin'],
+        security: [{ bearerAuth: [] }],
+        summary: 'List stored Web Signal contact messages (Admin RBAC required)',
+        responses: {
+          '200': { description: 'Stored contact messages' },
+          '401': { description: 'Unauthorized' },
+          '403': { description: 'Forbidden' },
+        },
+      },
+    },
+    '/api/v1/admin/messages/{id}': {
+      patch: {
+        tags: ['Admin'],
+        security: [{ bearerAuth: [] }],
+        summary: 'Update contact message status (new, read, archived, spam)',
+        responses: { '200': { description: 'Message updated' }, '401': { description: 'Unauthorized' }, '404': { description: 'Not found' } },
+      },
+      delete: {
+        tags: ['Admin'],
+        security: [{ bearerAuth: [] }],
+        summary: 'Delete a stored contact message',
+        responses: { '200': { description: 'Message deleted' }, '401': { description: 'Unauthorized' }, '404': { description: 'Not found' } },
+      },
+    },
+    '/api/v1/admin/projects': {
+      get: {
+        tags: ['Admin'],
+        security: [{ bearerAuth: [] }],
+        summary: 'List projects for admin management',
+        responses: { '200': { description: 'Project list' }, '401': { description: 'Unauthorized' } },
+      },
+    },
+    '/api/v1/admin/projects/{slug}': {
+      patch: {
+        tags: ['Admin'],
+        security: [{ bearerAuth: [] }],
+        summary: 'Update project summary or verified links (Admin RBAC required)',
+        responses: { '200': { description: 'Project updated' }, '401': { description: 'Unauthorized' }, '404': { description: 'Not found' } },
       },
     },
     '/api/v1/openapi.json': {

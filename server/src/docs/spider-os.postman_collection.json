@@ -114,7 +114,7 @@
       "name": "Contact & AI Gateway",
       "item": [
         {
-          "name": "Send Web Signal",
+          "name": "Send Web Signal (Primary Phase 9)",
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
@@ -122,7 +122,7 @@
               "mode": "raw",
               "raw": "{\n  \"senderName\": \"Tech Recruiter\",\n  \"senderEmail\": \"recruiter@example.com\",\n  \"subject\": \"Backend Engineering Role\",\n  \"message\": \"Interested in discussing backend & distributed systems opportunities.\"\n}"
             },
-            "url": "{{baseUrl}}/api/v1/contact/signals"
+            "url": "{{baseUrl}}/api/v1/contact"
           }
         },
         {
@@ -152,7 +152,27 @@
             "url": "{{baseUrl}}/api/v1/ai/chat"
           }
         },
-        { "name": "Auth Module Status", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/auth/status" } }
+        { "name": "Auth Module Status", "request": { "method": "GET", "url": "{{baseUrl}}/api/v1/auth/status" } },
+        {
+          "name": "Admin Login (Issues JWT + HttpOnly Cookie)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"shreyanshjssaten221@gmail.com\",\n  \"password\": \"<ADMIN_PASSWORD>\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/auth/login"
+          }
+        },
+        {
+          "name": "Admin List Contact Messages",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": "{{baseUrl}}/api/v1/admin/messages"
+          }
+        }
       ]
     }
   ]

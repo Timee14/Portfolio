@@ -145,9 +145,10 @@ export async function requestJson<T>(
   options: {
     baseUrl?: string;
     timeoutMs?: number;
-    method?: 'GET' | 'POST';
+    method?: 'GET' | 'POST' | 'PATCH' | 'DELETE';
     body?: unknown;
     headers?: Record<string, string>;
+    credentials?: RequestCredentials;
   } = {},
 ): Promise<T> {
   const baseUrl = options.baseUrl ?? getApiBaseUrl();
@@ -159,6 +160,7 @@ export async function requestJson<T>(
     const response = await fetch(`${baseUrl}${path}`, {
       method: options.method ?? 'GET',
       signal: controller.signal,
+      ...(options.credentials ? { credentials: options.credentials } : {}),
       headers: {
         'Content-Type': 'application/json',
         ...(options.headers ?? {}),
@@ -503,4 +505,120 @@ export const karenApi = {
       mode: latestMode,
     };
   },
+};
+
+export interface ContactSubmissionResult {
+  signalId: string;
+  receivedAt: string;
+  status: 'queued';
+  stored: boolean;
+  storage: 'mongodb' | 'memory-fallback';
+  emailSent: boolean;
+  emailStatus: 'sent' | 'not_configured' | 'failed';
+  notice: string;
+}
+
+export interface AdminContactMessage {
+  signalId: string;
+  senderName: string;
+  senderEmail: string;
+  subject: string;
+  message: string;
+  status: 'new' | 'read' | 'archived' | 'spam';
+  emailStatus: 'sent' | 'not_configured' | 'failed';
+  receivedAt: string;
+}
+
+export interface AdminAuthResult {
+  accessToken: string;
+  expiresIn: number;
+  user: {
+    email: string;
+    role: 'admin' | 'viewer';
+  };
+}
+
+export const contactApi = {
+  submit: (
+    payload: {
+      senderName: string;
+      senderEmail: string;
+      subject: string;
+      message: string;
+      website?: string;
+    },
+    baseUrl?: string,
+  ) =>
+    requestJson<ContactSubmissionResult>('/api/v1/contact', {
+      baseUrl,
+      method: 'POST',
+      timeoutMs: 4500,
+      body: payload,
+    }),
+};
+
+export const adminApi = {
+  login: (email: string, password: string, baseUrl?: string) =>
+    requestJson<AdminAuthResult>('/api/v1/auth/login', {
+      baseUrl,
+      method: 'POST',
+      credentials: 'include',
+      body: { email, password },
+    }),
+
+  refresh: (baseUrl?: string) =>
+    requestJson<AdminAuthResult>('/api/v1/auth/refresh', {
+      baseUrl,
+      method: 'POST',
+      credentials: 'include',
+    }),
+
+  logout: (baseUrl?: string) =>
+    requestJson<{ loggedOut: boolean }>('/api/v1/auth/logout', {
+      baseUrl,
+      method: 'POST',
+      credentials: 'include',
+    }),
+
+  getMessages: (accessToken: string, baseUrl?: string) =>
+    requestJson<AdminContactMessage[]>('/api/v1/admin/messages', {
+      baseUrl,
+      headers: { Authorization: `Bearer ${accessToken}` },
+    }),
+
+  updateMessageStatus: (
+    accessToken: string,
+    signalId: string,
+    status: 'new' | 'read' | 'archived' | 'spam',
+    baseUrl?: string,
+  ) =>
+    requestJson<AdminContactMessage>(`/api/v1/admin/messages/${encodeURIComponent(signalId)}`, {
+      baseUrl,
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${accessToken}` },
+      body: { status },
+    }),
+
+  deleteMessage: (accessToken: string, signalId: string, baseUrl?: string) =>
+    requestJson<{ signalId: string; deleted: boolean }>(
+      `/api/v1/admin/messages/${encodeURIComponent(signalId)}`,
+      {
+        baseUrl,
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${accessToken}` },
+      },
+    ),
+
+  updateProject: (
+    accessToken: string,
+    slug: string,
+    patch: { title?: string; subtitle?: string; liveDemoUrl?: string | null },
+    baseUrl?: string,
+  ) =>
+    requestJson<ProjectCaseStudy>(`/api/v1/admin/projects/${encodeURIComponent(slug)}`, {
+      baseUrl,
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${accessToken}` },
+      body: patch,
+    }),
 };

@@ -20,6 +20,7 @@ export interface IPortfolioRepository {
   getExperience(): Promise<ExperienceEntry[]>;
   getEducation(): Promise<EducationEntry[]>;
   getAchievements(): Promise<AchievementEntry[]>;
+  upsertProject(project: ProjectCaseStudy): Promise<ProjectCaseStudy>;
   seedSnapshot(payload: PortfolioPayload): Promise<void>;
 }
 
@@ -27,7 +28,11 @@ export interface IPortfolioRepository {
  * In-memory repository serving the verified resume dataset when MongoDB is not configured.
  */
 export class StaticPortfolioRepository implements IPortfolioRepository {
-  constructor(private readonly snapshot: PortfolioPayload = PORTFOLIO_DATA) {}
+  private readonly snapshot: PortfolioPayload;
+
+  constructor(snapshot: PortfolioPayload = PORTFOLIO_DATA) {
+    this.snapshot = structuredClone(snapshot);
+  }
 
   async getProfile(): Promise<ProfileData> {
     return this.snapshot.profile;
@@ -62,6 +67,16 @@ export class StaticPortfolioRepository implements IPortfolioRepository {
 
   async seedSnapshot(_payload: PortfolioPayload): Promise<void> {
     // No-op for static fallback repository.
+  }
+
+  async upsertProject(project: ProjectCaseStudy): Promise<ProjectCaseStudy> {
+    const idx = this.snapshot.projects.findIndex((p) => p.slug === project.slug);
+    if (idx >= 0) {
+      this.snapshot.projects[idx] = project;
+    } else {
+      this.snapshot.projects.push(project);
+    }
+    return project;
   }
 }
 
@@ -136,6 +151,26 @@ export class ResilientPortfolioRepository implements IPortfolioRepository {
     if (mongoose.connection.readyState !== 1) return this.fallback.getAchievements();
     const snapshot = await this.getActiveSnapshot();
     return snapshot.achievements;
+  }
+
+  async upsertProject(project: ProjectCaseStudy): Promise<ProjectCaseStudy> {
+    if (mongoose.connection.readyState !== 1) {
+      return this.fallback.upsertProject(project);
+    }
+    const snapshot = await this.getActiveSnapshot();
+    const nextProjects = [...snapshot.projects];
+    const idx = nextProjects.findIndex((p) => p.slug === project.slug);
+    if (idx >= 0) {
+      nextProjects[idx] = project;
+    } else {
+      nextProjects.push(project);
+    }
+    await PortfolioModel.findOneAndUpdate(
+      { snapshotKey: 'primary' },
+      { $set: { ...snapshot, projects: nextProjects, snapshotKey: 'primary' } },
+      { upsert: true, new: true },
+    );
+    return project;
   }
 
   async seedSnapshot(payload: PortfolioPayload): Promise<void> {

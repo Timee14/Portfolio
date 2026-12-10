@@ -1,11 +1,10 @@
 import { useCallback, useState } from 'react';
-import { Database, RefreshCw } from 'lucide-react';
+import { Database, Lock, RefreshCw } from 'lucide-react';
 import { ScanLineOverlay, TechGridBackground } from './components/hud';
 import {
   CitySkylineBackdrop,
   HeroSection,
   ResumeModal,
-  SectionHubPreview,
   SpiderNavbar,
   SuitBootSequence,
 } from './components/home';
@@ -20,11 +19,14 @@ import {
 } from './components/sections';
 import { SpiderArcadeSection } from './components/arcade/SpiderArcadeSection';
 import { KarenAssistantSection } from './components/ai/KarenAssistantSection';
+import { WebSignalSection } from './components/contact/WebSignalSection';
+import { AdminDashboardModal } from './components/admin/AdminDashboardModal';
 import { usePortfolioData } from './hooks/usePortfolioData';
 
 export function App() {
   const [bootActive, setBootActive] = useState(true);
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [adminOpen, setAdminOpen] = useState(false);
   const [activeProjectSlug, setActiveProjectSlug] = useState<string | null>(null);
 
   const { data, isLoading, source, health, errorMessage, refresh } = usePortfolioData();
@@ -85,7 +87,10 @@ export function App() {
 
         <KarenAssistantSection />
 
-        <SectionHubPreview profile={data.profile} />
+        <WebSignalSection
+          profile={data.profile}
+          onOpenResume={() => setResumeOpen(true)}
+        />
       </main>
 
       {/* HUD Data Source & Resilience Footer */}
@@ -121,6 +126,16 @@ export function App() {
               <RefreshCw className={`h-3 w-3 ${isLoading ? 'animate-spin' : ''}`} />
               Sync
             </button>
+
+            <button
+              type="button"
+              onClick={() => setAdminOpen(true)}
+              aria-label="Open private admin console"
+              className="inline-flex items-center gap-1 rounded-sm border border-white/10 bg-hud/70 px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-ink-secondary hover:border-spider-red/60 hover:text-spider-red transition-colors"
+            >
+              <Lock className="h-3 w-3" />
+              Admin
+            </button>
           </div>
         </div>
       </footer>
@@ -133,6 +148,13 @@ export function App() {
       />
 
       <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
+
+      <AdminDashboardModal
+        isOpen={adminOpen}
+        onClose={() => setAdminOpen(false)}
+        projects={data.projects}
+        onProjectsUpdated={() => void refresh()}
+      />
     </div>
   );
 }

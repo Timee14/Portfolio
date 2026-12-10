@@ -46,4 +46,8 @@ export class PortfolioService {
   async getAchievements() {
     return this.repository.getAchievements();
   }
+
+  async upsertProject(project: import('../../data/verifiedPortfolioSeed.js').ProjectCaseStudy) {
+    return this.repository.upsertProject(project);
+  }
 }

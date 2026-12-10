@@ -97,5 +97,26 @@
 
 ---
 
-## Next Up
-- **Phase 9** — Contact, authentication and security (in progress).
+### Phase 9 — Contact, Authentication and Security (Completed)
+- **Two-Column Web Signal Contact Section (`src/components/contact/WebSignalSection.tsx`):**
+  - Left column (`SEND A WEB SIGNAL`) displays verified GitHub (`https://github.com/Timee14`), Email (`mailto:shreyanshjssaten221@gmail.com`), Resume preview/PDF download, and honest `LinkedIn (Unavailable — Not in CV)` status without fabricating links.
+  - Right column features the circular illuminated red web-shooter button inside animated holographic cyan rings labeled `FIRE WEB SHOOTER!`, triggering a web-burst reveal of the validated contact form (`Name`, `Email`, `Subject`, `Message`, plus bot honeypot field).
+  - Client & server validation, request error handling, and **honest submission telemetry** reporting exact database storage (`mongodb` or `memory-fallback`) and SMTP status (`sent` vs `not_configured` — never claiming an email was sent when unconfigured).
+- **Backend Contact Pipeline (`server/src/modules/contact/`):**
+  - Implemented `POST /api/v1/contact` (and preserved `POST /api/v1/contact/signals`), `16 KB` payload limit (`413 PAYLOAD_TOO_LARGE`), HTML/control-char input sanitization, honeypot + URL-density/repeated-character spam detection, Redis rate limiting (`RedisContactRateLimiter` + duplicate cooldown), MongoDB storage (`ContactMessageModel` with in-memory fallback), and optional Nodemailer SMTP alerts (`contact.email.ts`).
+- **Authentication, Cookies, Password Hashing & Admin RBAC (`server/src/modules/auth/`, `server/src/modules/admin/`, `src/components/admin/AdminDashboardModal.tsx`):**
+  - `scryptSync` per-user salted password hashing with constant-time `timingSafeEqual` verification (`auth.crypto.ts`).
+  - HS256 JWT access tokens (`15m`) + rotating refresh tokens stored in Redis/memory store (`RefreshTokenStore`) and issued via `HttpOnly; SameSite=Strict; Path=/api/v1/auth` cookies (`POST /api/v1/auth/login`, `/refresh`, `/logout`, `GET /api/v1/auth/me`).
+  - Protected `/api/v1/admin/messages` and `/api/v1/admin/projects` strictly behind `requireAuthMiddleware` + `requireRoleMiddleware('admin')` (`401`/`403`), paired with an optional private **Admin Console** modal (`src/components/admin/AdminDashboardModal.tsx`) — visitors never need accounts for the portfolio, arcade, KAREN AI, or Web Signal form.
+- **Security Audit & API Docs:**
+  - Tightened Helmet `crossOriginResourcePolicy`, disabled `X-Powered-By`, enabled `cors({ credentials: true })` for `HttpOnly` refresh cookies, enforced global/route body limits, updated OpenAPI 3.1 (`bearerAuth` + `/contact`, `/auth/*`, `/admin/*`) and Postman collection (`server/src/docs/spider-os.postman_collection.json`).
+- **Verification Results:**
+  - Python `pytest` (`ai-service/tests/test_karen_rag.py`): **6/6 PASS**.
+  - Express API, AI Gateway & Security/Auth/RBAC Suites (`server/tests/`): **23/23 PASS** (`security-contact-auth.test.ts` verified XSS stripping, honeypot/spam block, Redis 429 rate limiting, `16KB` 413 guard, honest email status, `scrypt` verification, `HttpOnly`/`SameSite=Strict` cookies, refresh rotation & logout revocation, `401`/`403` RBAC, and public secret/message isolation).
+  - Frontend Integration & Engine Tests (`tests/`): **11/11 PASS**.
+  - Live Playwright E2E Verification (`http://localhost:5173/` <-> `http://localhost:4000`): verified unauthenticated `/admin/messages` returns `401`, Web Shooter interaction -> form validation -> honest `SIGNAL RECORDED` banner (`memory-fallback` + `not_configured`), desktop (`1440x900`) & mobile (`390x844`) zero overflow, and zero console/page errors; screenshots captured at `docs/screenshots/desktop-web-shooter.png` and `docs/screenshots/desktop-contact-submitted.png`.
+
+---
+
+## Completed Scope
+- **Phases 1–9 Completed** — Ready for deployment/final review.
